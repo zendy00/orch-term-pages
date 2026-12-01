@@ -50,14 +50,14 @@
     ]},
     { title: "대형 기능", title_en: "Flagship features", count: "01", items: [
       { page: "workstation",   href: "workstation.html",  label: "멀티에이전트 워크스테이션", en: "Multi-agent workstation" },
-      { page: "orchestration", href: "orchestration.html", label: "에이전트 오케스트레이션",  en: "Agent orchestration" },
+      { page: "orchestration", href: "orchestration.html", label: "에이전트 오케스트레이션",  en: "Agent orchestration", updated: "0.17.2" },
       { page: "gateway",       href: "gateway.html",      label: "AI 게이트웨이",            en: "AI gateway" },
       { page: "ssh",           href: "ssh.html",          label: "SSH · SFTP",              en: "SSH · SFTP" },
       { page: "remote",        href: "remote.html",       label: "원격 오크텀",              en: "Remote Orch term", updated: "0.17.0" },
       { page: "mirror",        href: "mirror.html",       label: "CDP 브라우저 미러",        en: "CDP browser mirror" }
     ]},
     { title: "핵심 기능", title_en: "Core features", count: "02", items: [
-      { page: "terminal",        href: "terminal.html",        label: "터미널",          en: "Terminal", updated: "0.16.1" },
+      { page: "terminal",        href: "terminal.html",        label: "터미널",          en: "Terminal", updated: "0.17.2" },
       { page: "tabs-panes",      href: "tabs-panes.html",      label: "탭 · 패널",       en: "Tabs · Panes", updated: "0.16.0" },
       { page: "spaces",          href: "spaces.html",          label: "스페이스",        en: "Spaces" },
       { page: "explorer",        href: "explorer.html",        label: "탐색기",          en: "Explorer" },
@@ -67,8 +67,8 @@
       { page: "source-control",  href: "source-control.html",  label: "소스 컨트롤 (Git)", en: "Source control (Git)" },
       { page: "notes",           href: "notes.html",           label: "메모 · 다이어그램", en: "Notes · Diagrams" },
       { page: "meeting",         href: "meeting.html",         label: "회의 전사",       en: "Meeting transcription" },
-      { page: "tasks",           href: "tasks.html",           label: "할 일 보드",      en: "Task board", updated: "0.16.0" },
-      { page: "task-ai-sharing", href: "task-ai-sharing.html", label: "AI 할 일 공유",   en: "AI task sharing", updated: "0.16.0" },
+      { page: "tasks",           href: "tasks.html",           label: "할 일 보드",      en: "Task board", updated: "0.17.2" },
+      { page: "task-ai-sharing", href: "task-ai-sharing.html", label: "AI 할 일 공유",   en: "AI task sharing", updated: "0.17.2" },
       { page: "sessions",        href: "sessions.html",        label: "세션 목록 (이어가기)", en: "Session list (resume)" }
     ]},
     { title: "그 외 · 시스템", title_en: "More · System", count: "03", items: [

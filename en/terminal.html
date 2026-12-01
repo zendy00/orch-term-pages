@@ -119,6 +119,8 @@
       <li>If no app attaches for a long time the daemon exits on its own (24 hours by default), cleaning up any remaining sessions.</li>
       <li>On the rare update that <b>must</b> close terminals, you are asked first — "this update will close N running terminals". AI conversations come back through <a href="sessions.html">session resume</a> after the restart.</li>
       <li>Remote (SSH) tabs are out of scope — this applies to local terminals.</li>
+      <li><b>macOS</b> — the terminal daemon runs as "Orch term Terminal". The first time a program in the terminal connects to a device on your local network (an internal server, 192.168.x.x, …), macOS asks once to allow "Orch term Terminal" on the local network, and the answer survives app restarts. Other permissions such as the Documents folder or automation are asked under the same name.</li>
+      <li><b>"No route to host" right away on macOS</b> — check that "Orch term Terminal" is turned on in System Settings → Privacy &amp; Security → Local Network. If terminals from a version before 0.17.2 are still running, quit the app with "Close all" and reopen it to switch to the new mode.</li>
     </ul>
 
     <!-- Keyboard shortcuts -->
