@@ -76,10 +76,24 @@
     <p class="lede">New features and fixes per version. With <a href="auto-update.html">auto-update</a> (since v0.1.23) on, a new release is announced via a titlebar banner and installed in one step. Each release note is generated automatically from <b>Conventional Commits</b>.</p>
     <p class="cl-note">Legend — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> new feature · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> bug fix · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> performance. Dates are based on the tag creation date.</p>
 
-    <h2 class="sec" id="v0171"><span class="hash"></span> 0.17.1 — The in-app browser opens in the terminal tab's current Space</h2>
+    <h2 class="sec" id="v0172"><span class="hash"></span> 0.17.2 — macOS terminal keeps Local Network access · Frozen-window recovery · Agent chat delivery</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.17.1</span><span class="d">2026-11-14</span><span class="latest">Latest</span></div>
+      <div class="cl-ver"><span class="v">v0.17.2</span><span class="d">2026-12-01</span><span class="latest">Latest</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Local network access from the macOS terminal</b> — after restarting or updating the app, <code>git</code>, <code>python</code> and other terminal commands failed with "No route to host" for internal servers and other computers. The terminal now holds its own Local Network permission as "Orch term Terminal", and it survives app restarts</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Recovering a frozen window on macOS</b> — if the window stops redrawing after an external monitor reconnects, Orch term briefly moves it to another monitor and back. A freeze that "Reload" doesn't fix offers to restart the app, and the app menu has a new "Restart App". Local terminals carry over</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Agent chat delivery</b> — a message is delivered right away when the receiving input box is empty, even if the agent is busy (to-do "Assign" too). Fixed text typed into Codex and Claude tabs on Windows without being submitted, a Claude tab detected as Codex, and the chat directory failing as a whole when a paired PC was slow</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Codex and the To-dos board on macOS and Linux</b> — Codex was refused with "This terminal is not attached to any Space". It takes effect for Codex run in a newly opened terminal tab after updating (zsh and bash) (<a href="task-ai-sharing.html">AI task sharing</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>In-app browser</b> — links in Claude Code replies open in the in-app browser again, and the "JavaScript error" banner on sites such as Gitea is gone. On macOS, browser tabs opened by an agent open in that agent's Space</span></li>
+      </ul>
+      <p class="cl-note">On macOS, if terminals are open, quit the app with "Close all" and reopen it to switch to the new mode; on the first connection macOS asks once to allow "Orch term Terminal" on the local network. This update <b>does not close running terminals</b>.</p>
+    </div>
+
+    <h2 class="sec" id="v0171"><span class="hash"></span> 0.17.1 — The in-app browser opens in the terminal tab's current Space</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.17.1</span><span class="d">2026-11-14</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Browser opening in the wrong Space</b> — when an agent opens the in-app browser, it opens in the Space the agent's terminal tab currently belongs to. Fixed pages opening in another Space after restarting the app or adding or removing a Space, and in the old Space after moving the tab (<a href="mirror.html">CDP browser mirror</a>)</span></li>
       </ul>

@@ -76,10 +76,24 @@
     <p class="lede">버전별 새 기능·수정 내역입니다. <a href="auto-update.html">자동 업데이트</a>(v0.1.23부터)가 켜져 있어, 새 버전이 올라오면 타이틀바 배너로 알려주고 한 번에 받습니다. 각 릴리즈 노트는 <b>Conventional Commits</b>에서 자동 생성됩니다.</p>
     <p class="cl-note">표기 — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> 새 기능 · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> 버그 수정 · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> 성능. 날짜는 태그 생성일 기준입니다.</p>
 
-    <h2 class="sec" id="v0171"><span class="hash"></span> 0.17.1 — 오크텀 브라우저가 터미널 탭의 현재 Space에서 열림</h2>
+    <h2 class="sec" id="v0172"><span class="hash"></span> 0.17.2 — macOS 터미널 로컬 네트워크 권한 유지 · 굳은 화면 복구 · 에이전트 채팅 전달</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.17.1</span><span class="d">2026-11-14</span><span class="latest">최신</span></div>
+      <div class="cl-ver"><span class="v">v0.17.2</span><span class="d">2026-12-01</span><span class="latest">최신</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS 터미널의 로컬 네트워크 접속</b> — 앱을 껐다 켜거나 업데이트한 뒤 터미널의 <code>git</code>·<code>python</code> 등이 사내 서버·다른 PC에 「No route to host」로 실패하던 문제를 고쳤습니다. 터미널이 「Orch term Terminal」이라는 이름으로 로컬 네트워크 권한을 따로 갖고, 앱을 껐다 켜도 유지됩니다</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS 굳은 화면 복구</b> — 외장 모니터가 다시 연결된 뒤 화면이 그려지지 않으면 창을 다른 모니터에 잠깐 옮겼다 돌려놓아 되살립니다. 「다시 로드」로 안 풀리는 정지는 앱 재시작을 묻고, 앱 메뉴에 「Restart App」이 생겼습니다. 로컬 터미널은 그대로 이어집니다</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>에이전트 채팅 전달</b> — 받는 에이전트가 작업 중이어도 입력칸이 비어 있으면 바로 전달합니다(할 일 「배정」도 같음). Windows에서 Codex·Claude 탭에 보낸 글이 입력만 되고 전송되지 않던 문제, Claude 탭이 Codex로 잘못 잡히던 문제, 짝지은 PC가 늦을 때 채팅 상대 목록이 통째로 실패하던 문제를 고쳤습니다</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS·Linux Codex 할 일 보드</b> — 「이 터미널이 어느 Space에도 연결되어 있지 않습니다」로 거절되던 문제를 고쳤습니다. 업데이트 뒤 새로 연 터미널 탭에서 실행한 Codex부터 적용됩니다(zsh·bash)(<a href="task-ai-sharing.html">AI 할 일 공유</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>인앱 브라우저</b> — Claude Code 응답 속 링크가 다시 내장 브라우저로 열리고, Gitea 같은 사이트에서 뜨던 「JavaScript error」 배너를 없앴습니다. macOS에서 에이전트가 연 브라우저 탭은 그 에이전트의 공간에 열립니다</span></li>
+      </ul>
+      <p class="cl-note">macOS는 열어 둔 터미널이 있으면 앱을 종료하면서 「모두 종료」를 고른 뒤 다시 켜야 새 방식으로 바뀌고, 처음 접속할 때 「Orch term Terminal」의 로컬 네트워크 허용을 한 번 묻습니다. 이번 업데이트는 <b>실행 중인 터미널을 끊지 않습니다</b>.</p>
+    </div>
+
+    <h2 class="sec" id="v0171"><span class="hash"></span> 0.17.1 — 오크텀 브라우저가 터미널 탭의 현재 Space에서 열림</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.17.1</span><span class="d">2026-11-14</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>엉뚱한 Space에 열리던 브라우저</b> — 에이전트가 오크텀 브라우저를 열면 그 에이전트의 터미널 탭이 지금 속한 Space에 열립니다. 앱을 다시 켜거나 Space를 추가·삭제한 뒤 다른 Space에 열리던 문제, 탭을 다른 Space로 옮겨도 옛 Space에 열리던 문제를 고쳤습니다(<a href="mirror.html">CDP 브라우저 미러</a>)</span></li>
       </ul>

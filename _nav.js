@@ -38,7 +38,7 @@
   /* 최신 릴리즈 버전 — 항목의 updated가 이 값과 같은 x.y 버전대(예: 0.17.0·0.17.1)면 좌측 목록에 NEW 뱃지를 단다.
      패치 릴리즈(0.17.1)가 나와도 그 버전대의 새 기능(0.17.0) NEW는 남고, 다음 x.y(0.18.0)에서 저절로 사라진다.
      릴리즈 때 이 값을 올리고, 그 릴리즈로 내용이 바뀐 페이지에 updated를 적는다. */
-  var LATEST = "0.17.1";
+  var LATEST = "0.17.2";
   function minorOf(v) { return String(v || "").split(".").slice(0, 2).join("."); }
   function isNew(updated) { return !!updated && minorOf(updated) === minorOf(LATEST); }
 
