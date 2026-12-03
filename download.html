@@ -110,9 +110,10 @@
     <div class="dlrow">
       <a class="bigbtn ghost" href="https://github.com/zendy00/orch-term-pages/releases/latest/download/orchterm-aarch64.dmg"><span data-icon="download"></span>Apple Silicon (.dmg)</a>
     </div>
+    <p>브라우저로 받은 <code>.dmg</code>를 열 때 <b>"'orchterm-aarch64.dmg'을(를) 열지 않음"</b> 창이 뜨면 <b>완료</b>로 닫고, <b>시스템 설정 → 개인정보 보호 및 보안</b> 아래쪽의 <b>그래도 열기</b>를 누른 뒤 암호를 입력합니다. 터미널에서 받은 파일의 격리 속성을 벗겨도 됩니다.</p>
+    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -d com.apple.quarantine ~/Downloads/orchterm-aarch64.dmg</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
     <p><code>.dmg</code>를 열어 앱을 <code>/Applications</code>로 옮긴 뒤, 첫 실행 전에 격리 속성을 한 번 벗겨 줍니다.</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -dr com.apple.quarantine /Applications/orchterm.app</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p class="dim"><code>install.sh</code>는 다음 릴리즈부터 제공됩니다.</p>
 
     <!-- 미서명 안내 -->
     <h2 class="sec" id="unsigned"><span class="hash"></span> 미서명 안내</h2>

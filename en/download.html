@@ -110,9 +110,10 @@
     <div class="dlrow">
       <a class="bigbtn ghost" href="https://github.com/zendy00/orch-term-pages/releases/latest/download/orchterm-aarch64.dmg"><span data-icon="download"></span>Apple Silicon (.dmg)</a>
     </div>
+    <p>If opening a <code>.dmg</code> downloaded in the browser shows <b>"'orchterm-aarch64.dmg' Not Opened"</b>, close it with <b>Done</b>, then go to <b>System Settings → Privacy &amp; Security</b>, click <b>Open Anyway</b> near the bottom, and enter your password. You can also strip the quarantine attribute from the downloaded file in the terminal.</p>
+    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -d com.apple.quarantine ~/Downloads/orchterm-aarch64.dmg</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
     <p>Open the <code>.dmg</code>, move the app to <code>/Applications</code>, then strip the quarantine attribute once before the first launch.</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -dr com.apple.quarantine /Applications/orchterm.app</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p class="dim"><code>install.sh</code> will be available starting with the next release.</p>
 
     <!-- Unsigned-build notes -->
     <h2 class="sec" id="unsigned"><span class="hash"></span> Unsigned-build notes</h2>
