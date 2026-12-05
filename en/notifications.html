@@ -160,30 +160,43 @@
 
     <!-- Per-agent support -->
     <h2 class="sec" id="signals"><span class="hash"></span> Per-agent support</h2>
-    <p>An agent has two ways to announce completion — a simple <b>terminal bell</b> that almost any shell can send (it also rings on autocomplete and errors, so it has false positives, and since it can't tell done from approval it's always treated as <span style="color:var(--success)">green</span>), and a <b>precise signal</b> that distinguishes done from approval by color and even carries the last prompt and response. The precise signal currently comes from running <code>claude</code> in its interactive screen.</p>
-    <p class="dim">Measured by running each CLI in a real dev-app terminal (2026-06, Windows).</p>
+    <p>An agent has three ways to report its status. The <b>program status signal (OSC 7501)</b> is the most precise: it reports working, needs attention (approval, question, sign-in), error, done, and waiting for input. To receive it, Orch term sets <code>TERM_PROGRAM=orchterm</code> in every terminal and answers the agent's support query. Besides that there is the <b>claude notification signal</b> (OSC 777, plugin required), which carries the last prompt and response, and the simple <b>terminal bell</b> that almost any shell can send (it can't tell done from approval, so it's always <span style="color:var(--success)">green</span>).</p>
+    <p class="dim">Measured by running each CLI in a real dev-app terminal (2026-12, macOS — claude 2.1.337 · codex 0.174.0 · grok 1.0.60 · agy 1.5.25).</p>
     <table class="kbds">
-      <thead><tr><th>Agent</th><th>Precise color badge</th><th>Notes</th></tr></thead>
+      <thead><tr><th>Agent</th><th>Live status (7501)</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓ Works</b></td><td>When run in the interactive screen, it distinguishes done from approval by color and preserves the content. <b>Requires the claude-code-warp plugin installed and enabled</b> — <a href="#claude-plugin">how to install</a>.</td></tr>
-        <tr><td><code>gemini</code></td><td><b style="color:var(--danger)">✗</b></td><td>Sends only a bell → just a done badge with no color distinction.</td></tr>
-        <tr><td><code>antigravity</code></td><td><b style="color:var(--danger)">✗</b></td><td>Currently sends no badge signal.</td></tr>
-        <tr><td><code>codex</code></td><td><b style="color:var(--attention)">Unverified</b></td><td>The bell works.</td></tr>
+        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done, needs attention. Card prompt/response text needs the <a href="#claude-plugin">claude notification plugin</a>.</td></tr>
+        <tr><td><code>codex</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done.</td></tr>
+        <tr><td><code>grok</code></td><td><b style="color:var(--success)">✓</b></td><td>Working (with thinking/responding messages), done.</td></tr>
+        <tr><td><code>antigravity</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done, needs attention (folder trust, sign-in).</td></tr>
+        <tr><td><code>gemini</code> and others</td><td><b style="color:var(--danger)">✗</b></td><td>Bell only → a done badge without color distinction. If it's running in a tab, it shows as a gray "running" dot.</td></tr>
       </tbody>
     </table>
-    <p class="dim">Other agents, too, if you enable the <b>terminal bell on completion</b> option in each CLI, will get only a <span style="color:var(--success)">done badge</span> via the bell fallback (no approval distinction, false positives possible).</p>
+    <p class="dim">Remote shells over SSH don't receive <code>TERM_PROGRAM</code>, so codex or grok started there may not report live status.</p>
 
-    <!-- claude notification plugin -->
-    <h2 class="sec" id="claude-plugin"><span class="hash"></span> Installing the claude notification plugin</h2>
-    <p><code>claude</code>'s done and approval signals are sent not by claude itself but by the <b>claude-code-warp plugin</b>. Without it, claude tabs send <b>no tab badges, Space-chip bells, or top-bell notifications at all</b> — work finishing in another pane or Space shows nothing, so notifications look broken. Run these two lines once in a terminal.</p>
+    <!-- Agent panel -->
+    <h2 class="sec" id="agents"><span class="hash"></span> Agent panel — live status across all spaces</h2>
+    <p>Click the <span class="i" data-icon="bell"></span> <b>bell</b> at the top to open the <b>agent panel</b> on the right (the same spot as the SSH panel — only one of the two is open at a time). Clicking outside doesn't close it, so you can keep it open while you work, and it stays open across restarts.</p>
+    <ul>
+      <li><b>By space</b> (default) — every space with a running agent, in the same order as the top space bar (the current space is just labeled). Each row shows status, agent, tab, elapsed time and message (with a progress bar when reported).</li>
+      <li><b>By status</b> — working → done → waiting for input → running.</li>
+      <li><b>Notifications</b> — the card list from the old bell dropdown (clicking a card jumps to the tab and removes the card).</li>
+      <li><b>Needs attention</b> (approval, question, sign-in, error) stays pinned at the top in every view.</li>
+    </ul>
+    <p>The same status shows on <b>tabs</b> (left of the icon: spinning blue = working, orange = needs attention, red = error, green = done, hollow gray = waiting for input) and on <b>space chips</b> (counts of working, needs attention and error). Errors show in red on tabs, chips and cards.</p>
+    <p class="dim">Agents you started before updating need one restart to show status — an agent asks about support only when it starts. Restart claude in that tab (<code>--resume</code>); start codex or grok in a new tab.</p>
+    <p class="dim">Agents report only when their status changes, so right after the window reloads an agent may show as a gray "running" dot until its next change.</p>
+
+    <!-- claude notification plugin (optional) -->
+    <h2 class="sec" id="claude-plugin"><span class="hash"></span> Optional: the claude notification plugin — prompt and response on cards</h2>
+    <p>Status on tabs, chips and the panel works from the <a href="#signals">program status signal</a> alone, so <b>the plugin isn't required</b>. If you also want claude's <b>last prompt and response</b> on notification cards, install the <b>claude-code-warp plugin</b> (once, in a terminal).</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin marketplace add warpdotdev/claude-code-warp</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin install warp@claude-code-warp</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p>claude tabs that were already open before installing pick it up only after <b>restarting claude</b>. The environment variables the plugin needs (<code>WARP_*</code>) are added to every terminal automatically, so there's nothing else to set up.</p>
-    <div class="warn"><b>When it isn't installed, the top bell shows an orange <code>!</code>.</b> Open the bell and the notice card at the top offers <b>Run in terminal</b> (types the command into a new terminal tab — just press Enter), <b>Copy</b>, <b>Check again</b>, and <b>Don't show again</b>. Once installed, the <code>!</code> disappears the next time you open the bell. If the plugin is turned off, it suggests the enable command (<code>claude plugin enable --scope user warp@claude-code-warp</code>) instead. Computers that don't use claude (no <code>~/.claude</code> folder) never show it.</div>
+    <p>claude tabs that were already open before installing pick it up only after <b>restarting claude</b>. The environment variables it needs (<code>WARP_*</code>) are added to every terminal automatically.</p>
 
     <!-- Unified notification center -->
     <h2 class="sec" id="center"><span class="hash"></span> Unified notification center — the top bell</h2>
-    <p>The <span class="i" data-icon="bell"></span> <b>bell</b> in the top titlebar gathers the done and attention signals from every Space and tab in one place (<b>main window only</b>). By the same rule as the tab badges, it collects only <b>done</b> and <b>waiting for approval/input</b>, and a red number badge shows the total count.</p>
+    <p>The <span class="i" data-icon="bell"></span> <b>bell</b> in the top titlebar gathers the done, attention and error signals from every Space and tab in one place (<b>main window only</b>). The card list now lives in the <a href="#agents">agent panel</a>'s "Notifications" view (the figure below shows the older dropdown). By the same rule as the tab badges, it collects only <b>done</b> and <b>waiting for approval/input</b>, and a red number badge shows the total count.</p>
 
     <figure class="fig">
       <div class="shot">

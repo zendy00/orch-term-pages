@@ -160,30 +160,43 @@
 
     <!-- 에이전트별 지원 -->
     <h2 class="sec" id="signals"><span class="hash"></span> 에이전트별 지원</h2>
-    <p>에이전트가 완료를 알리는 방법은 두 가지입니다 — 거의 모든 셸이 보낼 수 있는 단순한 <b>터미널 벨</b>(자동완성·에러에도 울려 오탐이 있고 완료/승인을 구분 못 해 항상 <span style="color:var(--success)">초록</span>으로 처리), 그리고 완료·승인을 색으로 구분하고 마지막 프롬프트·응답까지 담는 <b>정밀 신호</b>. 정밀 신호는 현재 <code>claude</code>를 인터랙티브 화면으로 실행할 때 나옵니다.</p>
-    <p class="dim">각 CLI를 실제 dev 앱 터미널에서 돌려 측정한 결과입니다(2026-06, Windows).</p>
+    <p>에이전트가 상태를 알리는 방법은 세 가지입니다. <b>프로그램 상태 신호(OSC 7501)</b>는 작업 중·확인 필요(승인·질문·로그인)·오류·완료·입력 대기를 모두 알려 주는 가장 정확한 신호이고, 오크텀은 이 신호를 받으려고 모든 터미널에 <code>TERM_PROGRAM=orchterm</code>을 넣고 에이전트의 지원 여부 질문에 답합니다. 그 밖에 마지막 프롬프트·응답을 담는 <b>claude 알림 신호</b>(OSC 777, 플러그인 필요)와, 거의 모든 셸이 보낼 수 있는 단순한 <b>터미널 벨</b>(완료/승인을 구분 못 해 항상 <span style="color:var(--success)">초록</span>)이 있습니다.</p>
+    <p class="dim">각 CLI를 실제 dev 앱 터미널에서 돌려 측정한 결과입니다(2026-12, macOS — claude 2.1.337 · codex 0.174.0 · grok 1.0.60 · agy 1.5.25).</p>
     <table class="kbds">
-      <thead><tr><th>에이전트</th><th>정밀 색 배지</th><th>비고</th></tr></thead>
+      <thead><tr><th>에이전트</th><th>지금 상태(7501)</th><th>비고</th></tr></thead>
       <tbody>
-        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓ 작동</b></td><td>인터랙티브 화면으로 실행 시 완료·승인 색 구분 + 내용 보존. <b>claude-code-warp 플러그인 설치·활성 전제</b> — <a href="#claude-plugin">설치 방법</a>.</td></tr>
-        <tr><td><code>gemini</code></td><td><b style="color:var(--danger)">✗</b></td><td>벨만 보냄 → 색 구분 없는 완료 배지만.</td></tr>
-        <tr><td><code>antigravity</code></td><td><b style="color:var(--danger)">✗</b></td><td>현재 배지 신호를 보내지 않음.</td></tr>
-        <tr><td><code>codex</code></td><td><b style="color:var(--attention)">미확인</b></td><td>벨은 가능.</td></tr>
+        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료·확인 필요. 카드의 프롬프트·응답은 <a href="#claude-plugin">claude 알림 플러그인</a>이 있을 때 붙습니다.</td></tr>
+        <tr><td><code>codex</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료.</td></tr>
+        <tr><td><code>grok</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중(생각 중·응답 중 메시지 포함)·완료.</td></tr>
+        <tr><td><code>antigravity</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료·확인 필요(폴더 신뢰·로그인).</td></tr>
+        <tr><td><code>gemini</code> 등</td><td><b style="color:var(--danger)">✗</b></td><td>벨만 보냄 → 색 구분 없는 완료 배지. 탭에서 실행 중인 것은 「실행 중」 회색 점으로 보입니다.</td></tr>
       </tbody>
     </table>
-    <p class="dim">다른 에이전트도 각 CLI에서 <b>완료 시 터미널 벨</b> 옵션을 켜면 벨 fallback으로 <span style="color:var(--success)">완료 배지</span>만 받습니다(승인 구분 없음·오탐 가능).</p>
+    <p class="dim">SSH로 접속한 원격 셸에는 <code>TERM_PROGRAM</code>이 넘어가지 않아, 원격에서 띄운 codex·grok은 지금 상태를 보내지 않을 수 있습니다.</p>
 
-    <!-- claude 알림 플러그인 -->
-    <h2 class="sec" id="claude-plugin"><span class="hash"></span> claude 알림 플러그인 설치</h2>
-    <p><code>claude</code>의 완료·승인 신호는 claude 본체가 아니라 <b>claude-code-warp 플러그인</b>이 보냅니다. 이 플러그인이 없으면 claude 탭은 <b>탭 배지·Space 칩·상단 종 알림을 전혀 보내지 않습니다</b> — 다른 패널이나 다른 Space에서 작업이 끝나도 아무 표시가 없어 알림 기능이 고장 난 것처럼 보입니다. 터미널에서 아래 두 줄을 한 번만 실행하세요.</p>
+    <!-- 에이전트 패널 -->
+    <h2 class="sec" id="agents"><span class="hash"></span> 에이전트 패널 — 모든 스페이스의 지금 상태</h2>
+    <p>상단 <span class="i" data-icon="bell"></span> <b>종</b>을 누르면 오른쪽에 <b>에이전트 패널</b>이 열립니다(SSH 패널과 같은 자리 — 둘 중 하나만 열립니다). 바깥을 눌러도 닫히지 않아 켜 둔 채 일할 수 있고, 열림 상태는 재시작 뒤에도 유지됩니다.</p>
+    <ul>
+      <li><b>스페이스별</b>(기본) — 에이전트가 도는 스페이스를 모두, 상단 스페이스 순서 그대로(지금 스페이스엔 표시만 붙음). 줄마다 상태·에이전트·탭·경과 시간·메시지(있으면 진행률 막대).</li>
+      <li><b>상태별</b> — 작업 중 → 완료 → 입력 대기 → 실행 중 순.</li>
+      <li><b>알림</b> — 예전 종 드롭다운의 카드 목록(카드를 누르면 그 탭으로 이동하고 카드가 지워집니다).</li>
+      <li><b>확인 필요</b>(승인·질문·로그인·오류)는 어느 보기에서든 맨 위에 고정됩니다.</li>
+    </ul>
+    <p>같은 상태가 <b>탭</b>(아이콘 왼쪽: 도는 파란 원 = 작업 중, 주황 = 확인 필요, 빨강 = 오류, 초록 = 완료, 속 빈 회색 = 입력 대기)과 <b>스페이스 칩</b>(작업 중·확인 필요·오류 개수)에도 보입니다. 오류는 탭·칩·카드에 빨강으로 표시됩니다.</p>
+    <p class="dim">업데이트 전에 켜 둔 에이전트는 한 번 다시 시작해야 상태가 보입니다 — 에이전트는 켜질 때만 지원 여부를 묻습니다. claude는 그 탭에서 다시 시작(<code>--resume</code>), codex·grok은 새 탭에서 띄우세요.</p>
+    <p class="dim">에이전트는 상태가 바뀔 때만 알리므로, 화면을 새로 불러온 직후에는 다음 변화 전까지 「실행 중」 회색 점으로 보일 수 있습니다.</p>
+
+    <!-- claude 알림 플러그인 (선택) -->
+    <h2 class="sec" id="claude-plugin"><span class="hash"></span> 선택: claude 알림 플러그인 — 카드에 프롬프트·응답 붙이기</h2>
+    <p>탭·칩·패널의 상태 표시는 <a href="#signals">프로그램 상태 신호</a>만으로 동작하므로 <b>플러그인은 필요 없습니다</b>. 다만 알림 카드에 claude의 <b>마지막 프롬프트·응답</b>을 함께 보고 싶다면 <b>claude-code-warp 플러그인</b>을 설치하세요(터미널에서 한 번).</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin marketplace add warpdotdev/claude-code-warp</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin install warp@claude-code-warp</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p>설치 전에 이미 열려 있던 claude 탭은 <b>claude를 다시 시작해야</b> 적용됩니다. 플러그인이 받는 데 필요한 환경변수(<code>WARP_*</code>)는 앱이 모든 터미널에 자동으로 넣어 주므로 추가 설정은 없습니다.</p>
-    <div class="warn"><b>설치돼 있지 않으면 상단 종에 주황 <code>!</code>가 붙습니다.</b> 종을 열면 맨 위 안내 카드에서 <b>터미널에서 실행</b>(새 터미널 탭에 명령을 입력해 둡니다 — Enter만 누르면 됩니다) · <b>복사</b> · <b>다시 확인</b> · <b>다시 보지 않기</b>를 고를 수 있습니다. 설치하면 종을 다시 열 때 <code>!</code>가 사라집니다. 플러그인을 꺼 둔 경우에는 켜기 명령(<code>claude plugin enable --scope user warp@claude-code-warp</code>)을 안내합니다. claude를 쓰지 않는 컴퓨터(<code>~/.claude</code> 폴더가 없음)에는 표시하지 않습니다.</div>
+    <p>설치 전에 이미 열려 있던 claude 탭은 <b>claude를 다시 시작해야</b> 적용됩니다. 필요한 환경변수(<code>WARP_*</code>)는 앱이 모든 터미널에 자동으로 넣어 줍니다.</p>
 
     <!-- 통합 알림센터 -->
     <h2 class="sec" id="center"><span class="hash"></span> 통합 알림센터 — 상단 종</h2>
-    <p>상단 타이틀바의 <span class="i" data-icon="bell"></span> <b>종</b>은 모든 Space·탭의 완료·주의 신호를 한곳에 모읍니다(<b>메인 창 전용</b>). 탭 배지와 같은 기준으로 <b>완료</b>와 <b>승인·입력 대기</b>만 모으고, 빨간 숫자 배지가 총 개수를 보여줍니다.</p>
+    <p>상단 타이틀바의 <span class="i" data-icon="bell"></span> <b>종</b>은 모든 Space·탭의 완료·주의·오류 신호를 한곳에 모읍니다(<b>메인 창 전용</b>). 카드 목록은 이제 <a href="#agents">에이전트 패널</a>의 「알림」 보기에 있습니다(아래 그림은 예전 드롭다운 모습). 탭 배지와 같은 기준으로 <b>완료</b>와 <b>승인·입력 대기</b>만 모으고, 빨간 숫자 배지가 총 개수를 보여줍니다.</p>
 
     <figure class="fig">
       <div class="shot">
