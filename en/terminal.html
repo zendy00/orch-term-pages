@@ -82,6 +82,10 @@
       </div>
     </figure>
 
+    <!-- Open file paths -->
+    <h2 class="sec" id="file-links"><span class="hash"></span> ⌘+click file paths</h2>
+    <p>Hold <kbd>⌘</kbd> (<kbd>Ctrl</kbd> on Windows/Linux) over a file path that Claude Code or another tool printed in the terminal (including a line and column, like <code>src/app.ts:12:3</code> or <code>a.ts(12,5)</code>) and it gets underlined; click to open it in the right place — <b>PDFs, images and HTML</b> in the in-app browser (reloading an existing tab for the same file), <b>Markdown</b> in read view, <b>code</b> in the editor at that line, and executables revealed in their folder. Only files that actually exist become links, and relative paths resolve against the terminal's current folder (or the project folder when that's unknown). File links that Codex emits open inside Orch term too. Local tabs only (not SSH or remote tabs).</p>
+
     <!-- Copy/paste -->
     <h2 class="sec" id="clipboard"><span class="hash"></span> Copy · paste</h2>
     <p><kbd>Ctrl</kbd>+<kbd>C</kbd> <b>copies when there's a selection</b>, otherwise it acts as an interrupt, and <kbd>Ctrl</kbd>+<kbd>V</kbd> pastes — working regardless of the Korean/English input state. Windows clipboard history (<kbd>Win</kbd>+<kbd>V</kbd>) is supported too, and <b>pasting an image attaches it as a file</b> so claude and others read it directly.</p>

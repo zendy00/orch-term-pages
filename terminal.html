@@ -82,6 +82,10 @@
       </div>
     </figure>
 
+    <!-- 파일 경로 열기 -->
+    <h2 class="sec" id="file-links"><span class="hash"></span> 파일 경로 ⌘+클릭으로 열기</h2>
+    <p>Claude Code 등이 터미널에 찍는 파일 경로(<code>src/app.ts:12:3</code>, <code>a.ts(12,5)</code>처럼 줄·열이 붙은 것 포함)에 <kbd>⌘</kbd>(Windows·Linux는 <kbd>Ctrl</kbd>)를 누른 채 마우스를 올리면 밑줄이 생기고, 누르면 알맞은 곳에서 엽니다 — <b>PDF·이미지·HTML</b>은 인앱 브라우저(같은 파일 탭이 있으면 그 탭을 다시 불러옴), <b>마크다운</b>은 읽기 보기, <b>코드</b>는 편집기(그 줄로 이동), 실행 파일은 폴더에서 보기. 실제로 있는 파일만 링크가 되고, 상대 경로는 터미널의 현재 폴더(모르면 프로젝트 폴더) 기준입니다. Codex가 심는 파일 링크도 오크텀 안에서 열립니다. 로컬 탭에서만 동작합니다(SSH·원격 탭 제외).</p>
+
     <!-- 복사/붙여넣기 -->
     <h2 class="sec" id="clipboard"><span class="hash"></span> 복사 · 붙여넣기</h2>
     <p><kbd>Ctrl</kbd>+<kbd>C</kbd>는 <b>선택 영역이 있으면 복사</b>, 없으면 인터럽트로 동작하고, <kbd>Ctrl</kbd>+<kbd>V</kbd>는 붙여넣기입니다 — 한/영 입력 상태와 무관하게 작동합니다. Windows 클립보드 기록(<kbd>Win</kbd>+<kbd>V</kbd>)도 지원하며, <b>이미지를 붙여넣으면 파일로 첨부</b>되어 claude 등이 그대로 읽습니다.</p>

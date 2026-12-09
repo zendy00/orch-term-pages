@@ -6,7 +6,7 @@
 <script src="./_lang.js"></script>
 <link rel="icon" href="./assets/app-icon.png" />
 <title>다운로드 · 설치 — Orch term 가이드</title>
-<meta name="description" content="Orch term 다운로드·설치: Windows 설치 관리자(orchterm-setup.exe), macOS install.sh 한 줄 설치와 .dmg, 미서명 빌드 첫 실행 경고 넘기기." />
+<meta name="description" content="Orch term 다운로드·설치: Windows 설치 관리자(orchterm-setup.exe), macOS install.sh 한 줄 설치와 공증된 .dmg, Windows 첫 실행 경고 넘기기." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://zendy00.github.io/orch-term-pages/download.html" />
 <link rel="alternate" hreflang="ko" href="https://zendy00.github.io/orch-term-pages/download.html" />
@@ -43,14 +43,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Orch term" />
 <meta property="og:title" content="다운로드 · 설치 — Orch term 가이드" />
-<meta property="og:description" content="Orch term 다운로드·설치: Windows 설치 관리자(orchterm-setup.exe), macOS install.sh 한 줄 설치와 .dmg, 미서명 빌드 첫 실행 경고 넘기기." />
+<meta property="og:description" content="Orch term 다운로드·설치: Windows 설치 관리자(orchterm-setup.exe), macOS install.sh 한 줄 설치와 공증된 .dmg, Windows 첫 실행 경고 넘기기." />
 <meta property="og:url" content="https://zendy00.github.io/orch-term-pages/download.html" />
 <meta property="og:image" content="https://zendy00.github.io/orch-term-pages/assets/orch-term-banner.png" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="다운로드 · 설치 — Orch term 가이드" />
-<meta name="twitter:description" content="Orch term 다운로드·설치: Windows 설치 관리자(orchterm-setup.exe), macOS install.sh 한 줄 설치와 .dmg, 미서명 빌드 첫 실행 경고 넘기기." />
+<meta name="twitter:description" content="Orch term 다운로드·설치: Windows 설치 관리자(orchterm-setup.exe), macOS install.sh 한 줄 설치와 공증된 .dmg, Windows 첫 실행 경고 넘기기." />
 <meta name="twitter:image" content="https://zendy00.github.io/orch-term-pages/assets/orch-term-banner.png" />
 </head>
 <body data-page="download">
@@ -79,7 +79,7 @@
 
     <p class="eyebrow"><span class="hash"></span> 시작하기 · 다운로드 · 설치</p>
     <h1 class="page-title">다운로드 · 설치</h1>
-    <p class="lede">Windows·macOS용 빌드를 <b>GitHub Release</b>에서 받습니다. <b>미서명</b> 빌드라 첫 실행 때 OS 경고가 한 번 뜨지만, 아래 안내대로 넘기면 됩니다.</p>
+    <p class="lede">Windows·macOS용 빌드를 <b>GitHub Release</b>에서 받습니다. macOS 빌드는 <b>Apple 공증</b>을 받아 바로 열리고, Windows 빌드는 아직 코드서명이 없어 첫 실행 때 경고가 한 번 뜨지만 아래 안내대로 넘기면 됩니다.</p>
 
     <!-- Windows -->
     <h2 class="sec" id="windows"><span class="hash"></span> Windows</h2>
@@ -110,15 +110,14 @@
     <div class="dlrow">
       <a class="bigbtn ghost" href="https://github.com/zendy00/orch-term-pages/releases/latest/download/orchterm-aarch64.dmg"><span data-icon="download"></span>Apple Silicon (.dmg)</a>
     </div>
-    <p>브라우저로 받은 <code>.dmg</code>를 열 때 <b>"'orchterm-aarch64.dmg'을(를) 열지 않음"</b> 창이 뜨면 <b>완료</b>로 닫고, <b>시스템 설정 → 개인정보 보호 및 보안</b> 아래쪽의 <b>그래도 열기</b>를 누른 뒤 암호를 입력합니다. 터미널에서 받은 파일의 격리 속성을 벗겨도 됩니다.</p>
-    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -d com.apple.quarantine ~/Downloads/orchterm-aarch64.dmg</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p><code>.dmg</code>를 열어 앱을 <code>/Applications</code>로 옮긴 뒤, 첫 실행 전에 격리 속성을 한 번 벗겨 줍니다.</p>
+    <p><code>.dmg</code>를 열어 앱을 <code>/Applications</code>로 옮기면 끝입니다. 0.18.0부터 Apple 공증을 받은 빌드라 브라우저로 받아도 경고 없이 열립니다.</p>
+    <p>0.17.2 이하의 예전 <code>.dmg</code>를 받았다면 <b>"열지 않음"</b> 창이 뜰 수 있습니다. 그때는 <b>완료</b>로 닫고 <b>시스템 설정 → 개인정보 보호 및 보안</b> 아래쪽의 <b>그래도 열기</b>를 누르거나, 격리 속성을 벗겨 줍니다.</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -dr com.apple.quarantine /Applications/orchterm.app</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
 
-    <!-- 미서명 안내 -->
-    <h2 class="sec" id="unsigned"><span class="hash"></span> 미서명 안내</h2>
-    <p>현재 빌드는 코드서명·공증(notarization)이 되어 있지 않습니다. 첫 실행 때 OS가 한 번씩 경고를 띄우지만, 위 안내대로 넘기면 정상 동작합니다.</p>
-    <div class="warn">Windows는 SmartScreen <b>"알 수 없는 게시자"</b>, macOS는 Gatekeeper <b>격리(quarantine)</b> 경고입니다 — 모두 위 절차로 한 번만 넘기면 됩니다. 코드서명/공증은 추후 과제입니다.</div>
+    <!-- 서명 안내 -->
+    <h2 class="sec" id="unsigned"><span class="hash"></span> 서명 · 공증 안내</h2>
+    <p><b>macOS</b> 빌드는 0.18.0부터 Developer ID로 서명하고 Apple 공증(notarization)을 받습니다. 그 전 버전(자체 서명)에서 업데이트하면 서명 주체가 바뀌어, macOS가 로컬 네트워크·문서 폴더 같은 권한을 한 번 다시 물을 수 있습니다. 허용하면 그 뒤로는 묻지 않습니다.</p>
+    <div class="warn"><b>Windows</b> 빌드는 아직 코드서명이 없어 SmartScreen <b>"알 수 없는 게시자"</b> 경고가 뜹니다 — 위 절차로 한 번만 넘기면 됩니다.</div>
 
     <div class="related">
       <h4>관련 기능</h4>

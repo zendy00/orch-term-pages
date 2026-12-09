@@ -76,10 +76,25 @@
     <p class="lede">New features and fixes per version. With <a href="auto-update.html">auto-update</a> (since v0.1.23) on, a new release is announced via a titlebar banner and installed in one step. Each release note is generated automatically from <b>Conventional Commits</b>.</p>
     <p class="cl-note">Legend — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> new feature · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> bug fix · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> performance. Dates are based on the tag creation date.</p>
 
-    <h2 class="sec" id="v0172"><span class="hash"></span> 0.17.2 — macOS terminal keeps Local Network access · Frozen-window recovery · Agent chat delivery</h2>
+    <h2 class="sec" id="v0180"><span class="hash"></span> 0.18.0 — Agent status at a glance · Agents on paired PCs · ⌘+click file paths · macOS notarization</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.17.2</span><span class="d">2026-12-01</span><span class="latest">Latest</span></div>
+      <div class="cl-ver"><span class="v">v0.18.0</span><span class="d">2026-12-09</span><span class="latest">Latest</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>What each agent is doing</b> — from the status signal (OSC 7501) that claude, codex, grok and Antigravity send, Orch term shows working, needs attention, error and done on tab icons, Space chips and the agent panel on the right (bell button). Agents that need you are pinned to the top, and background tasks are counted separately. The claude notification plugin is no longer needed (<a href="notifications.html">Done badges · Notifications</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Agents on paired PCs</b> — while a paired PC is connected, the panel groups "This PC" and each remote PC (in that PC's color), and clicking a remote row jumps to that tab. Remote Space tab bars and chips get the same icons (<a href="remote.html">Remote Orch term</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>⌘+click file paths in the terminal</b> — ⌘+click (Ctrl+click on Windows/Linux) a file path printed in the terminal to open PDFs and images in the in-app browser, Markdown in read view, and code in the editor at that line (<a href="terminal.html#file-links">Terminal</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Agent status on Windows</b> — the built-in ConPTY blocked the status signal, so Orch term now ships Microsoft's latest ConPTY (Settings → Terminal "Use Windows system ConPTY" switches back)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS notarization</b> — the app is notarized by Apple, so a dmg downloaded in the browser opens without a warning. The gray frame around the app icon on macOS 26+ is gone too (<a href="download.html#macos">Download</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt">Fixed stray reply characters after reloading a terminal, two "done" dots on a tab, and the color picker opening in the corner when double-clicking a Space tab</span></li>
+      </ul>
+      <p class="cl-note">Agents started before the update need one restart before their status shows (claude: <code>--resume</code> in the same tab; codex and grok: a new tab). On Windows, choose "Quit all" once when quitting to switch to the new ConPTY. Installing this update <b>does not close running terminals</b>.</p>
+    </div>
+
+    <h2 class="sec" id="v0172"><span class="hash"></span> 0.17.2 — macOS terminal keeps Local Network access · Frozen-window recovery · Agent chat delivery</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.17.2</span><span class="d">2026-12-01</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Local network access from the macOS terminal</b> — after restarting or updating the app, <code>git</code>, <code>python</code> and other terminal commands failed with "No route to host" for internal servers and other computers. The terminal now holds its own Local Network permission as "Orch term Terminal", and it survives app restarts</span></li>
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Recovering a frozen window on macOS</b> — if the window stops redrawing after an external monitor reconnects, Orch term briefly moves it to another monitor and back. A freeze that "Reload" doesn't fix offers to restart the app, and the app menu has a new "Restart App". Local terminals carry over</span></li>

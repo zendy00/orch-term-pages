@@ -38,14 +38,14 @@
   /* 최신 릴리즈 버전 — 항목의 updated가 이 값과 같은 x.y 버전대(예: 0.17.0·0.17.1)면 좌측 목록에 NEW 뱃지를 단다.
      패치 릴리즈(0.17.1)가 나와도 그 버전대의 새 기능(0.17.0) NEW는 남고, 다음 x.y(0.18.0)에서 저절로 사라진다.
      릴리즈 때 이 값을 올리고, 그 릴리즈로 내용이 바뀐 페이지에 updated를 적는다. */
-  var LATEST = "0.17.2";
+  var LATEST = "0.18.0";
   function minorOf(v) { return String(v || "").split(".").slice(0, 2).join("."); }
   function isNew(updated) { return !!updated && minorOf(updated) === minorOf(LATEST); }
 
   var NAV = [
     { title: "시작하기", title_en: "Getting started", count: "00", items: [
       { page: "index",        href: "index.html",       label: "소개 · 한눈에",   en: "Overview" },
-      { page: "download",     href: "download.html",    label: "다운로드 · 설치", en: "Download · Install" },
+      { page: "download",     href: "download.html",    label: "다운로드 · 설치", en: "Download · Install", updated: "0.18.0" },
       { page: "quickstart",   href: "quickstart.html",  label: "빠른 시작",       en: "Quick start" }
     ]},
     { title: "대형 기능", title_en: "Flagship features", count: "01", items: [
@@ -53,11 +53,11 @@
       { page: "orchestration", href: "orchestration.html", label: "에이전트 오케스트레이션",  en: "Agent orchestration", updated: "0.17.2" },
       { page: "gateway",       href: "gateway.html",      label: "AI 게이트웨이",            en: "AI gateway" },
       { page: "ssh",           href: "ssh.html",          label: "SSH · SFTP",              en: "SSH · SFTP" },
-      { page: "remote",        href: "remote.html",       label: "원격 오크텀",              en: "Remote Orch term", updated: "0.17.0" },
+      { page: "remote",        href: "remote.html",       label: "원격 오크텀",              en: "Remote Orch term", updated: "0.18.0" },
       { page: "mirror",        href: "mirror.html",       label: "CDP 브라우저 미러",        en: "CDP browser mirror" }
     ]},
     { title: "핵심 기능", title_en: "Core features", count: "02", items: [
-      { page: "terminal",        href: "terminal.html",        label: "터미널",          en: "Terminal", updated: "0.17.2" },
+      { page: "terminal",        href: "terminal.html",        label: "터미널",          en: "Terminal", updated: "0.18.0" },
       { page: "tabs-panes",      href: "tabs-panes.html",      label: "탭 · 패널",       en: "Tabs · Panes", updated: "0.16.0" },
       { page: "spaces",          href: "spaces.html",          label: "스페이스",        en: "Spaces" },
       { page: "explorer",        href: "explorer.html",        label: "탐색기",          en: "Explorer" },
@@ -75,7 +75,7 @@
       { page: "appearance",   href: "appearance.html",   label: "외관 · 폰트 · 단축키", en: "Appearance · Fonts · Shortcuts", updated: "0.16.0" },
       { page: "persistence",  href: "persistence.html",  label: "저장 · 백업",          en: "Storage · Backup" },
       { page: "auto-update",  href: "auto-update.html",  label: "자동 업데이트",        en: "Auto-update", updated: "0.16.0" },
-      { page: "notifications",href: "notifications.html",label: "완료 배지 · 알림",     en: "Done badges · Notifications" },
+      { page: "notifications",href: "notifications.html",label: "완료 배지 · 알림",     en: "Done badges · Notifications", updated: "0.18.0" },
       { page: "changelog",    href: "changelog.html",    label: "변경 이력",            en: "Changelog" }
     ]}
   ];

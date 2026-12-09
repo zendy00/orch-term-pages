@@ -6,7 +6,7 @@
 <script src="../_lang.js"></script>
 <link rel="icon" href="../assets/app-icon.png" />
 <title>Download · Install — Orch term guide</title>
-<meta name="description" content="Download and install Orch term: Windows installer (orchterm-setup.exe), one-line macOS install.sh and .dmg, and getting past the first-run warning for unsigned builds." />
+<meta name="description" content="Download and install Orch term: Windows installer (orchterm-setup.exe), one-line macOS install.sh and the notarized .dmg, and getting past the Windows first-run warning." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://zendy00.github.io/orch-term-pages/en/download.html" />
 <link rel="alternate" hreflang="ko" href="https://zendy00.github.io/orch-term-pages/download.html" />
@@ -43,14 +43,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Orch term" />
 <meta property="og:title" content="Download · Install — Orch term guide" />
-<meta property="og:description" content="Download and install Orch term: Windows installer (orchterm-setup.exe), one-line macOS install.sh and .dmg, and getting past the first-run warning for unsigned builds." />
+<meta property="og:description" content="Download and install Orch term: Windows installer (orchterm-setup.exe), one-line macOS install.sh and the notarized .dmg, and getting past the Windows first-run warning." />
 <meta property="og:url" content="https://zendy00.github.io/orch-term-pages/en/download.html" />
 <meta property="og:image" content="https://zendy00.github.io/orch-term-pages/assets/orch-term-banner.png" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Download · Install — Orch term guide" />
-<meta name="twitter:description" content="Download and install Orch term: Windows installer (orchterm-setup.exe), one-line macOS install.sh and .dmg, and getting past the first-run warning for unsigned builds." />
+<meta name="twitter:description" content="Download and install Orch term: Windows installer (orchterm-setup.exe), one-line macOS install.sh and the notarized .dmg, and getting past the Windows first-run warning." />
 <meta name="twitter:image" content="https://zendy00.github.io/orch-term-pages/assets/orch-term-banner.png" />
 </head>
 <body data-page="download">
@@ -79,7 +79,7 @@
 
     <p class="eyebrow"><span class="hash"></span> Getting started · Download · Install</p>
     <h1 class="page-title">Download · Install</h1>
-    <p class="lede">Get Windows and macOS builds from <b>GitHub Release</b>. These are <b>unsigned</b> builds, so the OS shows a one-time warning on first launch, but you can get past it by following the steps below.</p>
+    <p class="lede">Get Windows and macOS builds from <b>GitHub Release</b>. The macOS build is <b>notarized by Apple</b> and opens right away; the Windows build isn't code-signed yet, so it shows a one-time warning on first launch, which you can get past with the steps below.</p>
 
     <!-- Windows -->
     <h2 class="sec" id="windows"><span class="hash"></span> Windows</h2>
@@ -110,15 +110,14 @@
     <div class="dlrow">
       <a class="bigbtn ghost" href="https://github.com/zendy00/orch-term-pages/releases/latest/download/orchterm-aarch64.dmg"><span data-icon="download"></span>Apple Silicon (.dmg)</a>
     </div>
-    <p>If opening a <code>.dmg</code> downloaded in the browser shows <b>"'orchterm-aarch64.dmg' Not Opened"</b>, close it with <b>Done</b>, then go to <b>System Settings → Privacy &amp; Security</b>, click <b>Open Anyway</b> near the bottom, and enter your password. You can also strip the quarantine attribute from the downloaded file in the terminal.</p>
-    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -d com.apple.quarantine ~/Downloads/orchterm-aarch64.dmg</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p>Open the <code>.dmg</code>, move the app to <code>/Applications</code>, then strip the quarantine attribute once before the first launch.</p>
+    <p>Open the <code>.dmg</code> and move the app to <code>/Applications</code> — that's it. Since 0.18.0 the build is notarized by Apple, so it opens without a warning even when downloaded in the browser.</p>
+    <p>If you downloaded an older <code>.dmg</code> (0.17.2 or earlier), you may see <b>"Not Opened"</b>. Close it with <b>Done</b> and click <b>Open Anyway</b> near the bottom of <b>System Settings → Privacy &amp; Security</b>, or strip the quarantine attribute.</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -dr com.apple.quarantine /Applications/orchterm.app</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
 
-    <!-- Unsigned-build notes -->
-    <h2 class="sec" id="unsigned"><span class="hash"></span> Unsigned-build notes</h2>
-    <p>The current builds are not code-signed or notarized. The OS shows a warning once on first launch, but they work normally once you get past it as described above.</p>
-    <div class="warn">On Windows it's a SmartScreen <b>"Unknown publisher"</b> warning, and on macOS it's a Gatekeeper <b>quarantine</b> warning — both just need to be cleared once with the steps above. Code signing/notarization is a future task.</div>
+    <!-- Signing notes -->
+    <h2 class="sec" id="unsigned"><span class="hash"></span> Signing · notarization</h2>
+    <p>Since 0.18.0 the <b>macOS</b> build is signed with a Developer ID and notarized by Apple. When you update from an earlier (self-signed) version, the signer changes, so macOS may ask once more for permissions such as Local Network or the Documents folder. Allow them and you won't be asked again.</p>
+    <div class="warn">The <b>Windows</b> build isn't code-signed yet, so SmartScreen shows an <b>"Unknown publisher"</b> warning — clear it once with the steps above.</div>
 
     <div class="related">
       <h4>Related features</h4>

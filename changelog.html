@@ -76,10 +76,25 @@
     <p class="lede">버전별 새 기능·수정 내역입니다. <a href="auto-update.html">자동 업데이트</a>(v0.1.23부터)가 켜져 있어, 새 버전이 올라오면 타이틀바 배너로 알려주고 한 번에 받습니다. 각 릴리즈 노트는 <b>Conventional Commits</b>에서 자동 생성됩니다.</p>
     <p class="cl-note">표기 — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> 새 기능 · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> 버그 수정 · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> 성능. 날짜는 태그 생성일 기준입니다.</p>
 
-    <h2 class="sec" id="v0172"><span class="hash"></span> 0.17.2 — macOS 터미널 로컬 네트워크 권한 유지 · 굳은 화면 복구 · 에이전트 채팅 전달</h2>
+    <h2 class="sec" id="v0180"><span class="hash"></span> 0.18.0 — 에이전트 상태 한눈에 · 원격 PC 에이전트 · 터미널 파일 경로 ⌘+클릭 · macOS 공증</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.17.2</span><span class="d">2026-12-01</span><span class="latest">최신</span></div>
+      <div class="cl-ver"><span class="v">v0.18.0</span><span class="d">2026-12-09</span><span class="latest">최신</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>에이전트 지금 상태</b> — claude·codex·grok·Antigravity가 보내는 상태 신호(OSC 7501)로 작업 중·확인 필요·오류·완료를 탭 아이콘·스페이스 칩·오른쪽 에이전트 패널(종 버튼)에 보여 줍니다. 확인이 필요한 에이전트는 맨 위에 고정되고, 백그라운드 작업은 따로 셉니다. claude 알림 플러그인은 이제 없어도 됩니다(<a href="notifications.html">완료 배지 · 알림</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>원격 PC 에이전트도 함께</b> — 짝지은 PC가 연결돼 있으면 패널이 「이 PC」와 원격 PC를 PC별로(원격 PC 색으로) 묶어 보여 주고, 원격 행을 누르면 그 탭으로 갑니다. 원격 공간 탭바·칩에도 같은 아이콘이 붙습니다(<a href="remote.html">원격 오크텀</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>터미널 파일 경로 ⌘+클릭</b> — 터미널에 찍힌 파일 경로를 ⌘(Windows·Linux는 Ctrl)+클릭하면 PDF·이미지는 인앱 브라우저, 마크다운은 읽기 보기, 코드는 편집기의 그 줄에서 엽니다(<a href="terminal.html#file-links">터미널</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Windows 에이전트 상태</b> — 기본 ConPTY가 상태 신호를 막아 Microsoft 최신 ConPTY를 함께 넣었습니다(설정 → 터미널 「Windows 시스템 ConPTY 사용」으로 되돌림)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS 공증</b> — 앱이 Apple 공증을 받아 브라우저로 받은 dmg도 경고 없이 열립니다. macOS 26 이상에서 앱 아이콘의 회색 틀도 없앴습니다(<a href="download.html#macos">다운로드</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt">다시 불러온 터미널에 이상한 응답 글자가 찍히던 문제, 탭에 완료 점이 두 개 보이던 문제, 공간 탭 더블클릭 시 색 피커가 구석에 뜨던 문제를 고쳤습니다</span></li>
+      </ul>
+      <p class="cl-note">업데이트 전에 켜 둔 에이전트는 한 번 다시 시작해야 상태가 보입니다(claude는 그 탭에서 <code>--resume</code>, codex·grok은 새 탭). Windows는 새 ConPTY를 쓰려면 앱을 끌 때 「모두 종료」를 한 번 골라 주세요. 이번 업데이트 설치는 <b>실행 중인 터미널을 끊지 않습니다</b>.</p>
+    </div>
+
+    <h2 class="sec" id="v0172"><span class="hash"></span> 0.17.2 — macOS 터미널 로컬 네트워크 권한 유지 · 굳은 화면 복구 · 에이전트 채팅 전달</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.17.2</span><span class="d">2026-12-01</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS 터미널의 로컬 네트워크 접속</b> — 앱을 껐다 켜거나 업데이트한 뒤 터미널의 <code>git</code>·<code>python</code> 등이 사내 서버·다른 PC에 「No route to host」로 실패하던 문제를 고쳤습니다. 터미널이 「Orch term Terminal」이라는 이름으로 로컬 네트워크 권한을 따로 갖고, 앱을 껐다 켜도 유지됩니다</span></li>
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>macOS 굳은 화면 복구</b> — 외장 모니터가 다시 연결된 뒤 화면이 그려지지 않으면 창을 다른 모니터에 잠깐 옮겼다 돌려놓아 되살립니다. 「다시 로드」로 안 풀리는 정지는 앱 재시작을 묻고, 앱 메뉴에 「Restart App」이 생겼습니다. 로컬 터미널은 그대로 이어집니다</span></li>
