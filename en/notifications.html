@@ -189,49 +189,6 @@
     </table>
     <p class="dim">Remote shells over SSH don't receive <code>TERM_PROGRAM</code>, so codex or grok started there may not report live status.</p>
 
-    <!-- Card contents -->
-    <h2 class="sec" id="cards"><span class="hash"></span> Card contents</h2>
-    <p>In the agent panel's Notifications view, a card's last prompt and response (~20 chars each) are filled in only for agents that send the content along, like <code>claude</code>. When only a bell rang, there's no content, so it shows the <b>Agent done</b> placeholder.</p>
-
-    <figure class="fig">
-      <div class="shot">
-        <div class="shot-chrome"><span class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="t">Card contents — claude vs bell</span></div>
-        <div class="shot-stage" style="padding:20px;display:grid;place-items:center">
-          <div class="nc" style="position:static;width:302px;box-shadow:var(--shadow-pop)">
-            <div class="nc-card done">
-              <div class="body">
-                <div class="nm"><span class="bi done" data-icon="attention"></span> claude · build</div>
-                <div class="msg"><span class="q">◂</span> 12 tests passed · 0 lint</div>
-              </div>
-              <button class="x" data-icon="notification-close"></button>
-            </div>
-            <div class="nc-card done">
-              <div class="body">
-                <div class="nm"><span class="bi done" data-icon="attention"></span> gemini · docs</div>
-                <div class="msg ph">Agent done</div>
-              </div>
-              <button class="x" data-icon="notification-close"></button>
-            </div>
-          </div>
-        </div>
-        <div class="shot-cap"><span class="n">①</span> claude: preserves the last prompt and response as-is. <span class="n">②</span> When only a bell rang: no content, so the <b>Agent done</b> placeholder (italic).</div>
-      </div>
-    </figure>
-
-    <!-- Click a card to jump -->
-    <h2 class="sec" id="activate"><span class="hash"></span> Click a card → jump · delete</h2>
-    <p>Clicking the card body <b>switches to that Space</b>, <b>activates that tab</b>, then clears the card. The <b>tab name</b> at the top of the card tells you which tab within the same Space.</p>
-    <table class="kbds">
-      <thead><tr><th>Action</th><th>Result</th></tr></thead>
-      <tbody>
-        <tr><td>Click the card body</td><td>Switch to that Space + activate the tab → delete the card</td></tr>
-        <tr><td>Card <span class="i dim" data-icon="notification-close"></span> X</td><td>Delete just that card without jumping</td></tr>
-        <tr><td>Header <b>Clear all</b></td><td>Empty all cards at once</td></tr>
-        <tr><td>Red count badge</td><td>Current total card count</td></tr>
-      </tbody>
-    </table>
-    <p>Conversely, if you <b>look at the tab directly</b> without going through the card, that tab's badge and its bell card disappear together — you've already seen it, so there's no reason for the notification to linger.</p>
-
     <div class="related">
       <h4>Related features</h4>
       <div class="relchips">

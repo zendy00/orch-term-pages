@@ -189,49 +189,6 @@
     </table>
     <p class="dim">SSH로 접속한 원격 셸에는 <code>TERM_PROGRAM</code>이 넘어가지 않아, 원격에서 띄운 codex·grok은 지금 상태를 보내지 않을 수 있습니다.</p>
 
-    <!-- 카드 내용 -->
-    <h2 class="sec" id="cards"><span class="hash"></span> 카드 내용</h2>
-    <p>에이전트 패널 「알림」 보기의 카드에서 마지막 프롬프트·응답(각 ~20자)은 <code>claude</code>처럼 내용을 함께 보내는 에이전트에서만 채워집니다. 벨만 울린 경우엔 내용이 없어 <b>에이전트 완료</b> 플레이스홀더로 표시됩니다.</p>
-
-    <figure class="fig">
-      <div class="shot">
-        <div class="shot-chrome"><span class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="t">카드 내용 — claude vs 벨</span></div>
-        <div class="shot-stage" style="padding:20px;display:grid;place-items:center">
-          <div class="nc" style="position:static;width:302px;box-shadow:var(--shadow-pop)">
-            <div class="nc-card done">
-              <div class="body">
-                <div class="nm"><span class="bi done" data-icon="attention"></span> claude · build</div>
-                <div class="msg"><span class="q">◂</span> 테스트 12개 통과 · 린트 0</div>
-              </div>
-              <button class="x" data-icon="notification-close"></button>
-            </div>
-            <div class="nc-card done">
-              <div class="body">
-                <div class="nm"><span class="bi done" data-icon="attention"></span> gemini · docs</div>
-                <div class="msg ph">에이전트 완료</div>
-              </div>
-              <button class="x" data-icon="notification-close"></button>
-            </div>
-          </div>
-        </div>
-        <div class="shot-cap"><span class="n">①</span> claude: 마지막 프롬프트·응답을 그대로 보존. <span class="n">②</span> 벨만 울린 경우: 내용이 없어 <b>에이전트 완료</b> 플레이스홀더(이탤릭).</div>
-      </div>
-    </figure>
-
-    <!-- 카드 클릭 이동 -->
-    <h2 class="sec" id="activate"><span class="hash"></span> 카드 클릭 → 이동 · 삭제</h2>
-    <p>카드 본문을 클릭하면 그 <b>Space로 전환</b>하고 그 <b>탭을 활성화</b>한 뒤 카드를 지웁니다. 카드 위쪽의 <b>탭 이름</b>으로 같은 Space 안에서 어느 탭인지 알 수 있습니다.</p>
-    <table class="kbds">
-      <thead><tr><th>동작</th><th>결과</th></tr></thead>
-      <tbody>
-        <tr><td>카드 본문 클릭</td><td>그 Space로 전환 + 탭 활성화 → 카드 삭제</td></tr>
-        <tr><td>카드 <span class="i dim" data-icon="notification-close"></span> X</td><td>이동 없이 그 카드만 삭제</td></tr>
-        <tr><td>헤더 <b>전체 삭제</b></td><td>모든 카드를 한 번에 비움</td></tr>
-        <tr><td>빨간 카운트 배지</td><td>현재 카드 총 개수</td></tr>
-      </tbody>
-    </table>
-    <p>반대로 카드를 거치지 않고 <b>탭을 직접 봐도</b> 그 탭의 배지와 종 카드가 함께 사라집니다 — 이미 봤으니 알림이 남을 이유가 없습니다.</p>
-
     <div class="related">
       <h4>관련 기능</h4>
       <div class="relchips">
