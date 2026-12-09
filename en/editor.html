@@ -73,7 +73,7 @@
     <p><b>Double-click</b> a file in the left <a href="explorer.html">Explorer</a> to open it as a new <b>editor tab</b> in the active pane. For non-text binaries (PNG, exe, etc.), instead of the editor an <b>"Open with the default app" fallback panel</b> appears. On the right of the bottom status bar, the detected <b>encoding · EOL</b> label is shown only for editor tabs.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="../assets/shots/en/editor.png" alt="Code editor — about-dialog.ts (TypeScript syntax highlighting), the top tabs and the status-bar encoding/EOL" />
+        <img class="shot-img" src="../assets/shots/en/editor.png" alt="Code editor — cart.js with JavaScript syntax highlighting, tabs on top and encoding/EOL in the status bar" />
         <div class="shot-cap"><span class="n">①</span> Top-right icons toggle outline·preview·blame. <span class="n">②</span> <b>UTF-8 · LF</b> on the right of the status bar = encoding/EOL.</div>
       </div>
     </figure>
@@ -156,7 +156,7 @@
     <p>Turn on blame with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (or the editor's top-right <span class="i" data-icon="blame"></span> button), and the gutter gains a per-line <b>author · relative time</b>. Lines that continue the same commit are shown <b>only on the group's first line</b>, and lines changed in the working tree appear as <b>Uncommitted</b>. Clicking a gutter line links to the commit details in the <a href="source-control.html">source control</a> panel, and hovering shows the commit hash, author, time, and subject as a tooltip.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="../assets/shots/en/editor-blame.png" alt="GitLens-style blame gutter — per-line author (Zendy Kim) and relative time (22 days ago·11 days ago·16 days ago) in the editor's left gutter, with lines continuing the same commit shown only on the group's first line" />
+        <img class="shot-img" src="../assets/shots/en/editor-blame.png" alt="GitLens-style blame gutter — per-line author and relative time; consecutive lines from the same commit show it only on the first line" />
         <div class="shot-cap"><span class="n">①</span> <b>Author · relative time</b> shown only on the group's first line (continuing lines are blank). <span class="n">②</span> <b style="color:var(--accent)">Uncommitted</b> = working-tree changes not yet committed.</div>
       </div>
     </figure>
@@ -207,6 +207,5 @@
 
 <script src="../_icons.js"></script>
 <script src="../_nav.js"></script>
-<script src="../_tour.js"></script>
 </body>
 </html>

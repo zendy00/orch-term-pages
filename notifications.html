@@ -183,6 +183,8 @@
       <li><b>알림</b> — 예전 종 드롭다운의 카드 목록(카드를 누르면 그 탭으로 이동하고 카드가 지워집니다).</li>
       <li><b>확인 필요</b>(승인·질문·로그인·오류)는 어느 보기에서든 맨 위에 고정됩니다.</li>
     </ul>
+    <p>원격 PC를 연결해 두면 그 PC의 에이전트도 <b>PC별 묶음</b>(「이 PC」 아래에 「회사 PC」)으로 함께 보입니다. 원격 PC 줄을 누르면 그 PC의 원격 공간으로 갑니다(<a href="remote.html">원격 오크텀</a>).</p>
+    <figure class="fig"><div class="shot"><img class="shot-img" src="./assets/shots/agents-panel-remote.png" alt="에이전트 패널 — 이 PC의 스페이스별 에이전트 아래에 회사 PC 묶음(결제 API: 웹훅 재시도·시험 보강)" loading="lazy" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" /><div class="shot-cap">맨 위 「확인 필요」, 그 아래 이 PC의 스페이스들, 그리고 연결된 회사 PC 묶음.</div></div></figure>
     <p>같은 상태가 <b>탭</b>(아이콘 왼쪽: 도는 파란 원 = 작업 중, 주황 = 확인 필요, 빨강 = 오류, 초록 = 완료, 속 빈 회색 = 입력 대기)과 <b>스페이스 칩</b>(작업 중·확인 필요·오류 개수)에도 보입니다. 오류는 탭·칩·카드에 빨강으로 표시됩니다.</p>
     <p class="dim">업데이트 전에 켜 둔 에이전트는 한 번 다시 시작해야 상태가 보입니다 — 에이전트는 켜질 때만 지원 여부를 묻습니다. claude는 그 탭에서 다시 시작(<code>--resume</code>), codex·grok은 새 탭에서 띄우세요.</p>
     <p class="dim">에이전트는 상태가 바뀔 때만 알리므로, 화면을 새로 불러온 직후에는 다음 변화 전까지 「실행 중」 회색 점으로 보일 수 있습니다.</p>
@@ -337,7 +339,6 @@
 
 <script src="./_icons.js"></script>
 <script src="./_nav.js"></script>
-<script src="./_tour.js"></script>
 <script>
 (function () {
   function fb(t, d) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.focus(); a.select(); try { document.execCommand('copy'); d(); } catch (e) {} document.body.removeChild(a); }

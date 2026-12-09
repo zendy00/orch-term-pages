@@ -121,7 +121,7 @@
     <p>커밋을 최신→과거로 보여주고, 분기·병합을 레인 그래프로 시각화합니다. 행을 클릭하면 커밋 세부가 열립니다.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="./assets/shots/git-log.png" alt="Git 로그 그래프 — 브랜치 레인 + 21.zendy-terminal 실제 커밋(HEAD→main feat(sessions), fix(fonts), docs(changelog)…) + 단축 해시" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" />
+        <img class="shot-img" src="./assets/shots/git-log.png" alt="Git 로그 그래프 — 브랜치 레인(feat/checkout-api 병합) + 커밋 메시지 + 단축 해시" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" />
         <div class="shot-cap"><span class="n">①</span> 선택된 커밋(액센트 배경). <span class="n">②</span> 초록 점은 병합된 다른 레인입니다.</div>
       </div>
     </figure>
@@ -131,7 +131,7 @@
     <p>커밋을 클릭하면 메시지·작성자·시각·변경 파일이 열립니다. 변경 파일을 클릭하면 메인 패널에 <b>좌우분할(전·후) 읽기 전용 diff 탭</b>이 열립니다 — 신규(untracked) 파일도 포함하고, 같은 파일은 하나의 탭을 재사용합니다.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="./assets/shots/git-diff.png" alt="커밋 세부 — 커밋 메시지·작성자·변경 파일 목록 (Changes 8개 + History + 커밋 세부 패널)" />
+        <img class="shot-img" src="./assets/shots/git-diff.png" alt="커밋 세부와 변경 비교 — 커밋 메시지·작성자·변경 파일 + cart.js 좌우 비교" />
         <div class="shot-cap"><span class="n">①</span> 커밋을 클릭하면 메시지·작성자·변경 파일이 패널 하단에 열립니다. <span class="n">②</span> 변경 파일을 클릭하면 메인 패널에 좌우분할 diff 탭이 열립니다(추가=초록·삭제=빨강).</div>
       </div>
     </figure>
@@ -141,7 +141,7 @@
     <p>에디터에서 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>(또는 우상단 <span class="i" data-icon="blame"></span> 아이콘)로 토글합니다. 거터에 줄별 <b>작성자 · 상대 시각</b>이 붙고, 거터를 클릭하면 그 커밋 세부가 Git 패널에서 열립니다. 아직 커밋 안 된 줄은 "미커밋"으로 표시됩니다.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="./assets/shots/editor-blame.png" alt="에디터 GitLens blame 거터 — 줄별 작성자·상대시각, 같은 커밋 그룹은 첫 줄에만 표시" />
+        <img class="shot-img" src="./assets/shots/editor-blame.png" alt="GitLens식 blame 거터 — 에디터 좌측 거터에 줄별 작성자·상대시각, 같은 커밋이 이어지는 줄은 그룹 첫 줄에만 표시" />
         <div class="shot-cap"><span class="n">①</span> 거터의 "작성자 · 상대시각" — 클릭하면 그 커밋 세부로. <span class="n">②</span> <span style="color:var(--accent)">미커밋</span> 줄은 아직 커밋 안 된 변경입니다.</div>
       </div>
     </figure>
@@ -186,6 +186,5 @@
 
 <script src="./_icons.js"></script>
 <script src="./_nav.js"></script>
-<script src="./_tour.js"></script>
 </body>
 </html>

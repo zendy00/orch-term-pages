@@ -29,277 +29,125 @@
 <meta name="twitter:image" content="https://zendy00.github.io/orch-term-pages/assets/orch-term-banner.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orch term","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS","description":"A multi-agent terminal workstation that runs and orchestrates several AI coding agents (claude·codex·agy) in one place. The full feature guide.","url":"https://zendy00.github.io/orch-term-pages/en/","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://zendy00.github.io/orch-term-pages/en/download.html"}</script>
 </head>
-<body data-page="index">
+<body data-page="index" class="lp">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ── Topbar ── -->
 <header class="topbar">
-  <button class="menu-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="brand" href="index.html">
     <span class="glyph"><img src="../assets/app-icon.png" alt="" style="border-radius:5px" /></span>
     <img class="wm" src="../assets/orch-term-wordmark.svg" alt="Orch term" />
   </a>
   <span class="spacer"></span>
-  <div class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search features…</span><kbd>Ctrl K</kbd></div>
   <nav class="tlinks">
-    <a class="tlink" href="https://github.com/zendy00/orch-term-pages" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-    <a class="tlink cta" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download</a>
+    <a class="tlink txt" href="quickstart.html">Guide</a>
+    <a class="tlink txt" href="changelog.html">Changelog</a>
+    <a class="tlink" href="https://github.com/zendy00/orch-term-pages" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a class="tlink cta" href="download.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download</a>
   </nav>
 </header>
-<div class="scrim"></div>
 
-<div class="doc no-toc">
-  <aside class="side" id="sidebar"></aside>
-
-  <main class="content home" id="main">
-
-    <!-- ── Hero ── -->
-    <section class="hero hero-remote">
-      <div class="hero-rail"></div>
-      <div class="hr-glow" aria-hidden="true"></div>
-      <div class="hr-grid">
-        <div class="hr-copy">
-          <a class="hero-news reveal d1" href="remote.html"><span class="nt">NEW · v0.17</span>Remote Orch term is here<span class="arr">→</span></a>
-          <h1 class="reveal d2">Your office AI,<br><span class="grad">right from home.</span></h1>
-          <p class="sub reveal d3">Pair two PCs over Tailscale and the <b>claude and codex terminal tabs</b>, <b>files and Git</b> running on your office PC open on your home PC as they are. Keep typing, get notified when they finish, even paste screenshots. macOS ↔ Windows.</p>
-          <div class="hero-cta reveal d4">
-            <a class="bigbtn primary" href="remote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5"/><path d="M10.5 7.5H15a2 2 0 0 1 2 2V13M13.5 16.5H9a2 2 0 0 1-2-2V11"/></svg>Explore Remote Orch term</a>
-            <a class="bigbtn ghost" href="download.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download · Install</a>
-          </div>
-        </div>
-        <figure class="hr-visual reveal d5">
-          <img src="../assets/remote/hero-remote.jpg" width="1600" height="1000" alt="A home laptop and an office desktop joined by an encrypted link, showing the same terminal" />
-          <figcaption><span class="live"></span>Office PC ⇄ home PC — same tabs, same chats</figcaption>
-        </figure>
-      </div>
-      <ul class="hr-points reveal d5">
-        <li><span class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span><b>Remote terminals</b><span>Open the office PC's spaces and tabs and type right in. Drag and split like local tabs</span></li>
-        <li><span class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>Office files · Git</b><span>Explorer, Git, Search, To-dos and notes point at the office PC</span></li>
-        <li><span class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></span><b>Agent alerts</b><span>A badge and a notification when a remote AI finishes or waits for you</span></li>
-        <li><span class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg></span><b>Image paste</b><span>One ⌘V / Ctrl+V sends a screenshot to the AI on the office PC</span></li>
-        <li><span class="hp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Built safe</b><span>Listens only on Tailscale addresses, receiving off by default, receiving PC locks its screen</span></li>
-      </ul>
-    </section>
-
-    <!-- 워크스테이션 소개 -->
-    <section class="hero-band">
-      <p class="hero-eyebrow"><span class="hash"></span> orchterm · multi-agent terminal workstation</p>
-      <h2>The terminal that runs and <span class="grad">orchestrates many AIs</span> in one window.</h2>
-      <p class="sub">Terminal · editor · browser in one workstation. On top of it, spin up <b>claude·codex·agy</b> as workers and have them collaborate while keeping context — a <b>local multi-agent control plane</b>. Windows · macOS.</p>
-    </section>
-
-    <!-- Hero screenshot -->
-    <div class="hero-shot">
-      <div class="shot wide">
-        <div class="shot-chrome"><span class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="t">orchterm — backend (codex) · commander (claude)</span><span class="badge ok">orchestrating</span></div>
-        <div class="shot-stage">
-          <div class="app">
-            <!-- Titlebar + Space chips -->
-            <div class="titlebar">
-              <div class="tb-brand"><span class="tb-brand-icon"><img src="../assets/app-icon.png" alt="" style="width:100%;height:100%;border-radius:4px;display:block" /></span><img class="tb-wordmark" src="../assets/orch-term-wordmark.svg" alt="Orch term" /></div>
-              <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-              <div class="titlebar-spaces">
-                <div class="space-chip active"><span class="space-chip-num">1</span> orch</div>
-                <div class="space-chip"><span class="space-chip-num">2</span> api</div>
-                <button class="space-chip-add">＋</button>
-              </div>
-              <div class="titlebar-title"></div>
-              <div class="titlebar-actions">
-                <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></button>
-                <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
-                <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
-                <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6"/><path d="M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v5"/></svg></button>
-              </div>
-              <div class="titlebar-controls">
-                <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-                <button class="titlebar-btn"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
-                <button class="titlebar-btn titlebar-close"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-              </div>
-            </div>
-            <!-- Body -->
-            <div class="body">
-              <div class="explorer-col">
-                <div class="explorer">
-                  <div class="explorer-header"><span class="proj">orch-term</span></div>
-                  <div class="explorer-body" style="font-size:12px">
-                    <div class="tree-row"><span class="tw">▾</span><span class="tree-icon">📁</span><span class="tree-name">src</span></div>
-                    <div class="tree-row" style="padding-left:24px"><span class="tw"></span><span class="tree-icon">📄</span><span class="tree-name">workspace</span></div>
-                    <div class="tree-row selected" style="padding-left:24px"><span class="tw"></span><span class="tree-icon">📄</span><span class="tree-name">orchestration.ts</span></div>
-                    <div class="tree-row"><span class="tw">▸</span><span class="tree-icon">📁</span><span class="tree-name">src-tauri</span></div>
-                    <div class="tree-row"><span class="tw"></span><span class="tree-icon">📄</span><span class="tree-name">README.md</span></div>
-                  </div>
-                  <div class="explorer-footer"><span class="explorer-foot-git">⎇ main</span><span class="explorer-foot-sp">Space 1</span></div>
-                </div>
-                <div class="sidebar-modebar">
-                  <button class="active" title="Files"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.4l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
-                  <button title="Search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
-                  <button title="Git"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M6 8.2v7.6M17 10.2c0 3.8-5 2.4-5 6.4"/></svg></button>
-                  <button title="Tasks"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8.5 12l2.4 2.4L16 9.2"/></svg></button>
-                  <button title="Sessions"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.6a9 9 0 1 0 3-3.4M3 1.5v4.2h4.2"/><path d="M12 7.5V12l3 1.9"/></svg></button>
-                  <span class="sp"></span>
-                  <button title="Move explorer to the right"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h12M11 8l4 4-4 4M20 5v14"/></svg></button>
-                  <button title="Maximize sidebar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-                </div>
-              </div>
-              <div class="main-col">
-                <div class="panes">
-                  <div class="pane active-pane">
-                    <div class="pane-tabbar">
-                      <div class="pane-tabs">
-                        <div class="tab active"><span class="tab-icon">❯</span><span class="tab-label">commander · claude</span><span class="tab-dot on"></span></div>
-                        <div class="tab"><span class="tab-icon">❯</span><span class="tab-label">backend · codex</span></div>
-                      </div>
-                      <div class="pane-actions">
-                        <button class="pane-act"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
-                        <button class="pane-act"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button>
-                      </div>
-                    </div>
-                    <div class="pane-content">
-                      <div class="term-pane-terminal">
-                        <div class="term"><span class="g">❯</span> <span class="c">claude</span> <span class="d">orchestrate "ask backend to review the SSH tunnel module"</span>
-<span class="d">────────────────────────────────────────────</span>
-<span class="a">▸ open_session</span> backend(codex) ← worktree:ssh-core
-<span class="a">▸ send</span> "review channel_open_direct_tcpip for safety"
-<span class="am">  ⟳ backend working…</span>
-<span class="g">◂ report</span> codex: <span class="d">"&self borrow ⇒ concurrency-safe. Verified -L/-D listeners bind to 127.0.0.1."</span>
-<span class="g">❯</span> <span class="cursor"></span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Main footer (status bar) — clears the sidebar area, sits at the bottom of the main column only -->
-                <div class="statusbar">
-                  <button class="statusbar-reopen" title="Toggle sidebar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M9 4.5v15"/></svg></button>
-                  <span class="statusbar-spacer"></span>
-                  <span class="statusbar-encoding">UTF-8</span>
-                  <span class="statusbar-encoding">Windows (CR LF)</span>
-                  <span class="statusbar-ports on"><span class="statusbar-ports-dot"></span>orch :9611</span>
-                  <span class="statusbar-sys"><span class="statusbar-sys-cell"><span class="statusbar-sys-row"><span class="statusbar-sys-k">CPU</span><span class="statusbar-sys-v">23%</span></span><span class="statusbar-sys-bar"><span class="statusbar-sys-fill" style="width:23%"></span></span></span><span class="statusbar-sys-cell"><span class="statusbar-sys-row"><span class="statusbar-sys-k">MEM</span><span class="statusbar-sys-v">41%</span></span><span class="statusbar-sys-bar"><span class="statusbar-sys-fill" style="width:41%"></span></span></span></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shot-cap"><span class="n">▲</span> Running and orchestrating several AIs as workers in one window — terminal, editor, and browser in a single workstation.</div>
+<main id="main">
+  <section class="lp-wrap lp-hero" id="hero">
+    <div>
+      <h1 class="lp-rise" style="--i:0">Run many AIs<br /><em>in one window.</em></h1>
+      <p class="lp-rise" style="--i:1">Open claude, codex and agy in tabs, let them hand work to each other, and see at a glance who is waiting for you.</p>
+      <div class="lp-cta lp-rise" style="--i:2">
+        <a class="lp-btn pri" href="download.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download</a>
+        <a class="lp-btn sec" href="quickstart.html">Quick start</a>
       </div>
     </div>
+    <figure class="lp-rise" style="--i:3"><img src="../assets/shots/en/home-app.png" width="2400" height="1800" alt="Orch term window. Explorer on the left, editor and terminals in the middle, agent panel on the right" /></figure>
+  </section>
 
-    <!-- ── Flagship features ── -->
-    <section class="home-section">
-      <div class="inner">
-        <p class="sec-eyebrow">Flagship features</p>
-        <h2>Seven pillars that earn the name</h2>
-        <p class="sec-lede">The core features that make Orch term not just a terminal but a <b>multi-agent workstation</b>. Each card links to a detailed guide.</p>
-        <div class="flagship">
-          <a class="flag-card flag-new" href="remote.html">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="7" rx="1.5"/><rect x="13.5" y="13" width="8" height="7" rx="1.5"/><path d="M10.5 7.5H15a2 2 0 0 1 2 2V13M13.5 16.5H9a2 2 0 0 1-2-2V11"/></svg></span>
-            <h3>Remote Orch term</h3>
-            <p>The terminal tabs, files and Git of an office PC paired over Tailscale, right on your home PC. Remote AI alerts and image paste included.</p>
-            <span class="more">→ Remote Orch term</span>
-            <span class="meta">NEW · v0.17 · macOS ↔ Windows</span>
-          </a>
-          <a class="flag-card" href="workstation.html">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M13 9v11"/></svg></span>
-            <h3>Multi-agent workstation</h3>
-            <p>Terminal, editor, and browser in split panes of one window. Arrange three kinds of tabs freely.</p>
-            <span class="more">→ One-window anatomy</span>
-          </a>
-          <a class="flag-card" href="orchestration.html">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5L6.4 17M12 11.5L17.6 17"/></svg></span>
-            <h3>Agent orchestration</h3>
-            <p>The AI you're talking to spins up other AIs as workers and collaborates over multiple turns. A commander/worker model.</p>
-            <span class="more">→ Commander guide</span>
-            <span class="meta">MCP :9611 · open/send/close</span>
-          </a>
-          <a class="flag-card" href="gateway.html">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4 4-4 4M20 8l-4 4 4 4M14 4l-4 16"/></svg></span>
-            <h3>AI gateway</h3>
-            <p>External programs call AI through a local API (OpenAI-compatible). Machine-to-machine automation.</p>
-            <span class="more">→ Gateway</span>
-            <span class="meta">HTTP :9610 · /run · Bearer</span>
-          </a>
-          <a class="flag-card" href="ssh.html">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 19h10M12 15v4M6.5 8l2.2 1.8L6.5 11.6M11 11.5h4"/></svg></span>
-            <h3>SSH · SFTP</h3>
-            <p>Native russh in-tab connections. Remote explorer, SFTP editing, vault, and port-forwarding tunnels.</p>
-            <span class="more">→ SSH guide</span>
-          </a>
-          <a class="flag-card" href="terminal.html#survive">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M20 11a8 8 0 0 0-2.3-5.7M20 5v5h-5"/></svg></span>
-            <h3>Terminals that outlive the app</h3>
-            <p>Close or update the app and your shells, builds, and AI conversations keep running. Reopen and the scrollback is still there.</p>
-            <span class="more">→ Session survival</span>
-            <span class="meta">A resident daemon owns the PTYs</span>
-          </a>
-          <a class="flag-card" href="mirror.html">
-            <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9a5 5 0 0 1 5 5"/></svg></span>
-            <h3>CDP browser mirror</h3>
-            <p>Mirror an agent's browsing (chrome-devtools-mcp) into an in-app panel in real time.</p>
-            <span class="more">→ Mirror guide</span>
-          </a>
+  <section class="lp-agents" id="agents" aria-labelledby="agents-h"><div class="lp-wrap">
+    <h2 id="agents-h">Agents that run right in a tab</h2>
+    <ul>
+      <li><img src="../assets/agents/claude.svg" alt="Claude Code" /></li>
+      <li><img src="../assets/agents/codex.svg" alt="Codex" /></li>
+      <li><img src="../assets/agents/agy.svg" alt="Antigravity" /></li>
+      <li><img src="../assets/agents/grok.svg" alt="Grok" /></li>
+      <li><img src="../assets/agents/opencode.svg" alt="opencode" /></li>
+      <li><img src="../assets/agents/hermes.svg" alt="Hermes" /></li>
+    </ul>
+  </div></section>
+
+  <section class="lp-wrap lp-sec" id="features">
+    <h2>More than a terminal: a seat for directing agents.</h2>
+    <div class="lp-bento">
+      <a class="lp-cell lp-status" href="notifications.html#agents">
+        <div class="copy">
+          <span class="lp-new">New in 0.18</span>
+          <h3>See who is waiting for you</h3>
+          <p>One panel gathers the agents from every space and every paired PC. Tabs that need your attention stay pinned on top.</p>
+          <ul class="lp-surfaces"><li>Tab icons for working, needs attention and done</li><li>Per-state counts on each space chip</li><li>Agents on remote PCs, grouped by PC</li></ul>
+          <span class="go">Agent panel guide →</span>
         </div>
-      </div>
-    </section>
+        <img src="../assets/shots/en/home-panel.png" width="603" height="760" alt="Agent panel. One tab needing attention is pinned on top; working, done and idle agents are grouped by space" loading="lazy" />
+      </a>
+      <a class="lp-cell lp-orch" href="orchestration.html">
+        <svg class="lead" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5L6.4 17M12 11.5L17.6 17"/></svg>
+        <h3>AIs hand work to AIs</h3>
+        <p>The claude you are talking to opens codex as a worker, trades several turns with it, and collects the result.</p>
+<pre><b>open</b>  codex  <span>open a worker tab</span>
+<b>send</b>  "fix the tests"
+<b>wait</b>  <span>receive the report</span>
+<b>close</b> <span>clean up the worker</span></pre>
+        <span class="go">Orchestration →</span>
+      </a>
+      <a class="lp-cell lp-remote" href="remote.html">
+        <div class="txt"><h3>Your work PC's AI, from home</h3><p>Open the terminal tabs, files and Git of a PC paired over Tailscale, right on this screen.</p></div>
+        <img src="../assets/remote/hero-remote.jpg" width="1600" height="1000" alt="A laptop and a desktop joined by a connection with a lock icon" loading="lazy" />
+      </a>
+      <a class="lp-cell lp-live" href="persistence.html">
+        <svg class="lead" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg>
+        <h3>Close the app, the AI keeps working</h3>
+        <p>Terminals are owned by a resident process outside the app, so closing the window does not stop them, and most updates leave them running too.</p>
+        <ol><li><b>1</b>Close the app or reopen it</li><li><b>2</b>Shells, builds and AI chats keep running</li><li><b>3</b>Reopen and the scrollback and chats are back</li></ol>
+        <span class="go">Session survival →</span>
+      </a>
+    </div>
+  </section>
 
-    <!-- ── Core features ── -->
-    <section class="home-section">
-      <div class="inner">
-        <p class="sec-eyebrow">Core features</p>
-        <h2>Workstation fundamentals</h2>
-        <p class="sec-lede">Everyday editing, browsing, search, and version control. Each item has step-by-step usage with screenshots.</p>
-        <div class="feature-cards">
-          <a class="fcard" href="terminal.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span><h4>Terminal</h4><p>PTY sessions · copy/paste · WebGL · shell auto-close</p></a>
-          <a class="fcard" href="tabs-panes.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16M11 12h10"/></svg></span><h4>Tabs · Panes</h4><p>Split tree · maximize · inline rename · tab colors</p></a>
-          <a class="fcard" href="spaces.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/></svg></span><h4>Spaces</h4><p>Switchable independent layouts · persist + restore</p></a>
-          <a class="fcard" href="explorer.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h4>Explorer</h4><p>Multi-project · keyboard nav · drag & drop</p></a>
-          <a class="fcard" href="editor.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span><h4>Code editor</h4><p>Auto-reload on external change · encodings · CRLF</p></a>
-          <a class="fcard" href="browser.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18"/></svg></span><h4>In-app browser</h4><p>Native child webview · natural links/back</p></a>
-          <a class="fcard" href="search.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h4>Full-text search</h4><p>Ctrl+Shift+F · parallel ripgrep · streaming</p></a>
-          <a class="fcard" href="source-control.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="17" cy="8" r="2.4"/><path d="M6 8.4v7.2M17 10.4c0 4-5 2.6-5 6.6"/></svg></span><h4>Source control</h4><p>Ctrl+Shift+G · log graph · diff · blame</p></a>
-          <a class="fcard" href="notes.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a1 1 0 0 1 1 1v9l-5 6H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M15 20v-5h5M8 9h8M8 13h5"/></svg></span><h4>Notes · Diagrams</h4><p>Post-it · drawings · sequence · flowchart (Mermaid)</p></a>
-          <a class="fcard" href="meeting.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span><h4>Meeting transcription</h4><p>On-device transcription · speakers · save to notes</p></a>
-          <a class="fcard" href="tasks.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 12l2.2 2.2L13 10"/></svg></span><h4>Task board</h4><p>Per-Space to-dos · due-date calendar · search</p></a>
-          <a class="fcard" href="task-ai-sharing.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l2 2 4-4"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M16.3 7.2l-5 3M16.3 16.8l-5-3"/></svg></span><h4>AI task sharing</h4><p>In-app AIs CRUD their own Space's to-dos</p></a>
-        </div>
-      </div>
-    </section>
+  <section class="lp-wrap lp-sec" id="daily">
+    <h2>What you use every day with AI.</h2>
+    <div class="lp-trio">
+      <a href="orchestration.html#chat"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><b>Agents chat with each other</b><span>A claude and a codex started separately can send each other messages and reply.</span></a>
+      <a href="terminal.html#file-links"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg><b>Click a file path to open it</b><span>Ctrl(⌘)+click the <code>src/app.ts:12</code> an AI printed and land on that line in the editor.</span></a>
+      <a href="sessions.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.6a9 9 0 1 0 3-3.4M3 1.5v4.2h4.2"/><path d="M12 7.5V12l3 1.9"/></svg><b>Resume past sessions</b><span>Pick a claude, codex or agy conversation for this project from a list and reopen it.</span></a>
+    </div>
+  </section>
 
-    <!-- ── More · System ── -->
-    <section class="home-section">
-      <div class="inner">
-        <p class="sec-eyebrow">More · System</p>
-        <h2>Built to live with</h2>
-        <div class="feature-cards">
-          <a class="fcard" href="appearance.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h9M5 18h14"/><circle cx="17" cy="12" r="2.3"/></svg></span><h4>Appearance · Fonts · Shortcuts</h4><p>Korean coding fonts · opacity · shortcut editing</p></a>
-          <a class="fcard" href="persistence.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/></svg></span><h4>Storage · Backup</h4><p>SQLite persistence · auto corruption recovery · full backup</p></a>
-          <a class="fcard" href="auto-update.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v5h-5"/></svg></span><h4>Auto-update</h4><p>Detect new version → titlebar alert → restart to install</p></a>
-          <a class="fcard" href="notifications.html"><span class="fc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg></span><h4>Done badges · Notifications</h4><p>Agent done/attention badges · unified notification center</p></a>
-        </div>
-      </div>
-    </section>
+  <section class="lp-wrap lp-sec" id="basics">
+    <h2>The workstation basics, in one place.</h2>
+    <div class="lp-rail">
+      <a href="ssh.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 19h10M12 15v4M6.5 8l2.2 1.8L6.5 11.6M11 11.5h4"/></svg><b>SSH and SFTP</b><span>Remote explorer, SFTP editing, port tunnels</span></a>
+      <a href="gateway.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4 4-4 4M20 8l-4 4 4 4M14 4l-4 16"/></svg><b>AI gateway</b><span>Other programs call the AI over a local API</span></a>
+      <a href="mirror.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9a5 5 0 0 1 5 5M7 12.5a1.5 1.5 0 0 1 1.5 1.5"/></svg><b>Browser mirror</b><span>An agent's browsing, shown in an in-app panel</span></a>
+      <a href="meeting.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><b>Meeting transcription</b><span>On-device transcripts, speakers, notes</span></a>
+      <a href="tabs-panes.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M11 4v16M11 12h10"/></svg><b>Tabs and panes</b><span>Split panes and drag them around</span></a>
+      <a href="spaces.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg><b>Spaces</b><span>A saved layout for each project</span></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><b>Full-text search</b><span>Fast search that streams results</span></a>
+      <a href="source-control.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="17" cy="8" r="2.4"/><path d="M6 8.4v7.2M17 10.4c0 4-5 2.6-5 6.6"/></svg><b>Source control</b><span>Log graph, diff, blame</span></a>
+      <a href="tasks.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 12l2.2 2.2L13 10"/></svg><b>Task board</b><span>AIs read and update their own to-dos</span></a>
+    </div>
+  </section>
 
-    <!-- ── Download CTA ── -->
-    <section class="home-section" style="text-align:center">
-      <div class="inner">
-        <p class="sec-eyebrow" style="justify-content:center">Get started</p>
-        <h2>Install in 2 minutes, first orchestration in 5.</h2>
-        <p class="sec-lede" style="margin-left:auto;margin-right:auto">A Windows installer or a one-line macOS install. See the download page for install notes.</p>
-        <div class="hero-cta" style="justify-content:center">
-          <a class="bigbtn primary" href="download.html">Download · Install</a>
-          <a class="bigbtn ghost" href="quickstart.html">Quick start guide</a>
-        </div>
-      </div>
-    </section>
+  <section class="lp-wrap lp-sec" id="install">
+    <h2>Installs in two minutes.</h2>
+    <div class="lp-install">
+      <div class="lp-os"><h3>Windows</h3><p>Download and run the installer. The app tells you about updates.</p><code>orchterm-setup.exe</code>
+        <a class="lp-btn pri" href="https://github.com/zendy00/orch-term-pages/releases/latest/download/orchterm-setup.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Get for Windows</a></div>
+      <div class="lp-os"><h3>macOS</h3><p>An Apple-notarized dmg. Open it and drag the app to Applications.</p><code>orchterm-aarch64.dmg</code>
+        <a class="lp-btn sec" href="https://github.com/zendy00/orch-term-pages/releases/latest/download/orchterm-aarch64.dmg"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Get for macOS</a></div>
+    </div>
+    <p class="lp-more">Full install notes and older versions are on the <a href="download.html">download page</a>.</p>
+  </section>
+</main>
 
-    <footer class="docfoot" style="max-width:none;padding:30px var(--gut)">
-      <span>Orch term · © 2026</span>
-      <span><a href="https://github.com/zendy00/orch-term-pages" target="_blank" rel="noopener">GitHub</a></span>
-    </footer>
-  </main>
-</div>
-
-<script src="../_icons.js"></script>
-<script src="../_nav.js"></script>
-<script src="../_tour.js"></script>
+<footer class="lp-foot"><div class="lp-wrap">
+  <img src="../assets/orch-term-wordmark.svg" alt="Orch term" />
+  <span class="sp"></span>
+  <a href="quickstart.html">Guide</a><a href="changelog.html">Changelog</a><a href="https://github.com/zendy00/orch-term-pages">GitHub</a>
+</div></footer>
 </body>
 </html>

@@ -21,6 +21,20 @@
 `index.html` = 홈, 나머지는 기능별 가이드. `stats.html`은 별도 통계 페이지(독립).
 스크린샷 자산은 `assets/shots/`(한국어)·`assets/shots/en/`(영어)에 둔다.
 
+## 디자인 (2026-12-09 리뉴얼 「A2 관제탑」)
+
+- 설계: `docs/superpowers/specs/2026-12-09-site-renewal-design.md`, 계획: `docs/superpowers/plans/2026-12-09-site-renewal.md`.
+- 홈(`index.html`·`en/index.html`)만 사이드바 없는 전체 폭 랜딩(`body.lp`, `site.css`의 `.lp-*`). 구획 id는 ko/en 공통 `#hero #agents #features #daily #basics #install`.
+- 가이드 페이지는 공통 틀(상단바 64px·바탕 `--page-bg`·앰버 위 글자 `--accent-ink`)만 바뀌었고 본문 HTML은 그대로다.
+- 점검: `node scripts/site-check.mjs` — ko/en 같은 페이지의 앵커 id가 같은지(영어판 구조 동일 규칙).
+
+## 스크린샷
+
+- **사용자 화면을 찍지 않는다.** 데모 dev 앱으로 찍는다: `scripts/site-shots/README.md`(데모 프로젝트·이름만 에이전트인 대기 프로그램·OSC 7501 상태·금지어 검사·캡처). 창은 1280×800(캡처 2560×1600, 기존 이미지와 같은 비율).
+- 2026-12-09에 토큰·사용자 이름·실제 프로젝트가 보이던 이미지(ko/en 각 15장)를 교체했고, 실제 MCP 토큰이 찍힌 미사용 `set-orch.png`는 지웠다. 공개 저장소 git 기록에는 옛 이미지가 남으므로 토큰은 따로 바꿔야 한다.
+- 원격 화면(`remote-setup-9/10`, `agents-panel-remote.png`, ko+en)은 dev 앱 두 개(base를 다르게)를 이 Mac의 Tailscale 주소로 짝지어 찍었다(`shoot.mjs … scene remote`가 호스트 장면). 짝짓기·연결은 Touch ID가 필요해 사람이 있어야 한다. 받는 쪽에 보이는 접속 기기 이름은 실제 호스트 이름이라 촬영 전에 바꾼다(`remote_device_rename`). `remote-setup-1~8`(ko)은 예전 연출 사진 그대로이고, 영어판 1~8은 2026-12-09에 같은 방법으로 새로 찍었다(대기 주소는 화면 글자를 `100.101.102.103:9620`으로 바꿔 찍고, 승인창의 기기 이름은 `home-mac`으로 바꿨다). 개발판 앱을 다시 빌드한 뒤 「받기」가 `keystore_get` 오류로 실패하면, 그 base의 데모 키체인 항목(`orchterm-remote-dev<base>`)을 지우고 다시 켠다.
+- ⚠️ 루트 체크아웃에서 띄운 dev 앱이 있을 때 저장소 안에 워크트리를 만들면, Vite가 새 파일을 보고 앱 화면을 새로 불러와 장면이 사라진다. 촬영이 끝난 뒤에 만든다.
+
 ## 다국어 (i18n)
 
 - **`en/`** = 영어판 페이지(한국어판과 1:1). 공유 자산(`_tokens.css`·`_app.css`·`site.css`·`_icons.js`·`_nav.js`·`assets/`)은 복제하지 않고 `../`로 참조한다.
@@ -29,19 +43,9 @@
 - **NEW 뱃지** — `_nav.js`의 `LATEST`(최신 릴리즈 버전)와 x.y 버전대가 같은 `updated: "<버전>"`을 가진 항목은 좌측 목록에 NEW가 붙는다. 정식 릴리즈 때 `LATEST`를 올리고 그 릴리즈로 내용이 바뀐 페이지에 `updated`를 적는다 — 비교는 x.y 버전대 단위라 패치 릴리즈(0.17.1)가 나와도 0.17.0의 NEW는 남고, 다음 x.y(0.18.0)에서 저절로 사라진다(ko·en 공용, `en/`은 같은 `_nav.js`).
 - ⚠️ **한국어판 페이지를 추가·수정하면 `en/` 대응본도 같이 갱신**한다(구조는 동일하게, 텍스트만 영어). `stats.html`은 i18n 제외.
 
-## 가이드 투어 (Manuscript standalone player)
+## 가이드 투어 (제거됨)
 
-각 페이지 **화면 우하단에 플로팅 "투어/Tour" 버튼**이 떠 있고, 누르면 확장 없이 재생되는
-**Manuscript standalone player**가 그 페이지의 시나리오를 불러와 **스포트라이트 + 내레이션** 투어를
-재생한다(딤 + 대상 하이라이트 + 골드 어노테이션 라벨 + 하단 컨트롤바). 방문자는 아무 설치가 필요 없다.
-
-- **`player/`** — 자체 호스팅 번들(ESM 3종: `manuscript-player.0.1.0.esm.js` + `player-entry.js` + `spotlight-editor.js`). 한 폴더에 함께 둔다.
-- **`tours/<slug>-<lang>.json`** — 페이지·언어별 시나리오 1개(Manuscript schema `0.1.2`). `<slug>` = `<body data-page>` 값, `<lang>` = `ko`/`en`. 스텝마다 3-레이어 셀렉터(`stable-attr`/`text-parent`/`visual-heuristic`) + 골드 텍스트 라벨.
-- **`_tour.js`** (모든 페이지 `<head>`가 아닌 본문 끝에서 `_nav.js` 뒤로 로드) — 우하단 FAB 주입, 언어/경로 자동 감지(`en/` 깊이), `tours/<slug>-<lang>.json`을 `fetch` → player를 동적 `import` → `load()`/`play()`. 재생 중엔 FAB 숨김, 종료 시 복귀.
-- **색상**: 어노테이션은 사이트 **앰버 액센트(`#dcab59`, = `--accent`)** + 다크 칩(`#1c1e21`)으로 테마와 일치시킨다.
-- **TTS 보이스**: `window.__MANUSCRIPT_PLAYER__`에서 **Windows(및 기타 OS)는 Google 보이스**(ko `Google 한국의`, en `Google US English`), **macOS는 보이스 미지정**(시스템 기본 선택).
-- ⚠️ **페이지를 추가·수정하면**: ① `<body data-page="<slug>">`가 파일명 슬러그와 일치해야 하고(불일치 시 엉뚱한 투어 로드) ② 본문 끝에 `<script src="…/_tour.js"></script>`가 있어야 하며 ③ `tours/<slug>-ko.json`(+ i18n 대상이면 `-en.json`)을 같이 갱신한다. `stats.html`은 ko 전용.
-- **배포**: `player/`·`tours/`가 `docs/site/` 아래에 있으므로 아래 Pages 미러에 **자동 포함**된다(별도 단계 없음).
+2026-12-09 리뉴얼 때 사용자 요청으로 Manuscript 투어(우하단 「투어/Tour」 버튼, `_tour.js`·`player/`·`tours/`)를 뺐다. 다시 넣으려면 그 커밋 이전 기록에서 세 경로와 각 페이지 끝의 `<script src="…/_tour.js">` 줄을 되살린다.
 
 ## 공개 배포 (GitHub Pages, 소스 repo는 private 유지)
 

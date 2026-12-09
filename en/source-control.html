@@ -121,7 +121,7 @@
     <p>Shows commits newest→oldest and visualizes branches and merges as a lane graph. Click a row to open the commit detail.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="../assets/shots/en/git-log.png" alt="Git log graph — branch lanes + real 21.zendy-terminal commits (HEAD→main feat(sessions), fix(fonts), docs(changelog)…) + short hashes" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" />
+        <img class="shot-img" src="../assets/shots/en/git-log.png" alt="Git log graph — branch lanes (merged feat/checkout-api) + commit messages + short hashes" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" />
         <div class="shot-cap"><span class="n">①</span> The selected commit (accent background). <span class="n">②</span> The green dot is another merged lane.</div>
       </div>
     </figure>
@@ -131,7 +131,7 @@
     <p>Click a commit to open its message, author, time, and changed files. Click a changed file to open a <b>side-by-side (before/after) read-only diff tab</b> in the main panel — including untracked (new) files, reusing a single tab per file.</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="../assets/shots/en/git-diff.png" alt="Commit detail — commit message · author · changed-file list (Changes 8 + History + commit detail panel)" />
+        <img class="shot-img" src="../assets/shots/en/git-diff.png" alt="Commit details and diff — message, author and changed files + side-by-side diff of cart.js" />
         <div class="shot-cap"><span class="n">①</span> Click a commit and its message, author, and changed files open at the bottom of the panel. <span class="n">②</span> Click a changed file to open a side-by-side diff tab in the main panel (added = green, removed = red).</div>
       </div>
     </figure>
@@ -141,7 +141,7 @@
     <p>Toggle it in the editor with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (or the <span class="i" data-icon="blame"></span> icon at the top right). The gutter shows per-line <b>author · relative time</b>, and clicking the gutter opens that commit's detail in the Git panel. Lines not yet committed are marked "Uncommitted".</p>
     <figure class="fig">
       <div class="shot">
-        <img class="shot-img" src="../assets/shots/en/editor-blame.png" alt="Editor GitLens blame gutter — per-line author · relative time, with each commit group shown only on its first line" />
+        <img class="shot-img" src="../assets/shots/en/editor-blame.png" alt="GitLens-style blame gutter — per-line author and relative time; consecutive lines from the same commit show it only on the first line" />
         <div class="shot-cap"><span class="n">①</span> The gutter's "author · relative time" — click it to go to that commit's detail. <span class="n">②</span> An <span style="color:var(--accent)">Uncommitted</span> line is a change not yet committed.</div>
       </div>
     </figure>
@@ -186,6 +186,5 @@
 
 <script src="../_icons.js"></script>
 <script src="../_nav.js"></script>
-<script src="../_tour.js"></script>
 </body>
 </html>

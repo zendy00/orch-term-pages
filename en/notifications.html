@@ -183,6 +183,8 @@
       <li><b>Notifications</b> — the card list from the old bell dropdown (clicking a card jumps to the tab and removes the card).</li>
       <li><b>Needs attention</b> (approval, question, sign-in, error) stays pinned at the top in every view.</li>
     </ul>
+    <p>With a remote PC connected, its agents appear in the same panel <b>grouped by PC</b> ("Office PC" below "This PC"). Click a remote row to jump to that PC's remote space (<a href="remote.html">Remote Orch term</a>).</p>
+    <figure class="fig"><div class="shot"><img class="shot-img" src="../assets/shots/en/agents-panel-remote.png" alt="Agent panel — this PC's agents by space, with an Office PC group below (Payments API: Webhook retries, More tests)" loading="lazy" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" /><div class="shot-cap">"Needs attention" pinned on top, this PC's spaces, then the connected Office PC group.</div></div></figure>
     <p>The same status shows on <b>tabs</b> (left of the icon: spinning blue = working, orange = needs attention, red = error, green = done, hollow gray = waiting for input) and on <b>space chips</b> (counts of working, needs attention and error). Errors show in red on tabs, chips and cards.</p>
     <p class="dim">Agents you started before updating need one restart to show status — an agent asks about support only when it starts. Restart claude in that tab (<code>--resume</code>); start codex or grok in a new tab.</p>
     <p class="dim">Agents report only when their status changes, so right after the window reloads an agent may show as a gray "running" dot until its next change.</p>
@@ -337,7 +339,6 @@
 
 <script src="../_icons.js"></script>
 <script src="../_nav.js"></script>
-<script src="../_tour.js"></script>
 <script>
 (function () {
   function fb(t, d) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.focus(); a.select(); try { document.execCommand('copy'); d(); } catch (e) {} document.body.removeChild(a); }
