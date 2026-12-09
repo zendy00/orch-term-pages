@@ -120,7 +120,22 @@
 
     <p class="eyebrow"><span class="hash"></span> More · System · Done badge · Notifications</p>
     <h1 class="page-title">Done badge · Notifications</h1>
-    <p class="lede">When an AI agent running in another tab finishes its work, <b>while that tab isn't visible</b> the tab blinks a colored dingbat to let you know, and the top <span class="i" data-icon="bell"></span> <b>bell</b> gathers the done and attention signals from every Space and tab in one place.</p>
+    <p class="lede">When an AI agent running in another tab finishes its work, <b>while that tab isn't visible</b> the tab blinks a colored dingbat to let you know, and the top <span class="i" data-icon="bell"></span> <b>bell</b> opens the <b>agent panel</b>, where you see every space's agent status and notifications in one place.</p>
+
+    <!-- Agent panel -->
+    <h2 class="sec" id="agents"><span class="hash"></span> Agent panel — live status across all spaces</h2>
+    <p>Click the <span class="i" data-icon="bell"></span> <b>bell</b> at the top to open the <b>agent panel</b> on the right (the same spot as the SSH panel — only one of the two is open at a time). Clicking outside doesn't close it, so you can keep it open while you work, and it stays open across restarts.</p>
+    <ul>
+      <li><b>By space</b> (default) — every space with a running agent, in the same order as the top space bar (the current space is just labeled). Each row shows status, agent, tab, elapsed time and message (with a progress bar when reported).</li>
+      <li><b>By status</b> — working → done → waiting for input → running.</li>
+      <li><b>Notifications</b> — cards for done, approval and input-waiting (clicking a card jumps to the tab and removes the card). The bell's red badge counts the cards; up to 100 are kept in memory only and cleared when the app restarts.</li>
+      <li><b>Needs attention</b> (approval, question, sign-in, error) stays pinned at the top in every view.</li>
+    </ul>
+    <p>With a remote PC connected, its agents appear in the same panel <b>grouped by PC</b> ("Office PC" below "This PC"). Click a remote row to jump to that PC's remote space (<a href="remote.html">Remote Orch term</a>).</p>
+    <figure class="fig"><div class="shot"><img class="shot-img" src="../assets/shots/en/agents-panel-remote.png" alt="Agent panel — this PC's agents by space, with an Office PC group below (Payments API: Webhook retries, More tests)" loading="lazy" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" /><div class="shot-cap">"Needs attention" pinned on top, this PC's spaces, then the connected Office PC group.</div></div></figure>
+    <p>The same status shows on <b>tabs</b> (left of the icon: spinning blue = working, orange = needs attention, red = error, green = done, hollow gray = waiting for input) and on <b>space chips</b> (counts of working, needs attention and error). Errors show in red on tabs, chips and cards.</p>
+    <p class="dim">Agents you started before updating need one restart to show status — an agent asks about support only when it starts. Restart claude in that tab (<code>--resume</code>); start codex or grok in a new tab.</p>
+    <p class="dim">Agents report only when their status changes, so right after the window reloads an agent may show as a gray "running" dot until its next change.</p>
 
     <!-- Done badge -->
     <h2 class="sec" id="badge"><span class="hash"></span> Done badge — inactive tabs</h2>
@@ -160,12 +175,12 @@
 
     <!-- Per-agent support -->
     <h2 class="sec" id="signals"><span class="hash"></span> Per-agent support</h2>
-    <p>An agent has three ways to report its status. The <b>program status signal (OSC 7501)</b> is the most precise: it reports working, needs attention (approval, question, sign-in), error, done, and waiting for input. To receive it, Orch term sets <code>TERM_PROGRAM=orchterm</code> in every terminal and answers the agent's support query. Besides that there is the <b>claude notification signal</b> (OSC 777, plugin required), which carries the last prompt and response, and the simple <b>terminal bell</b> that almost any shell can send (it can't tell done from approval, so it's always <span style="color:var(--success)">green</span>).</p>
+    <p>An agent has two ways to report its status. The <b>program status signal (OSC 7501)</b> is the most precise: it reports working, needs attention (approval, question, sign-in), error, done, and waiting for input. To receive it, Orch term sets <code>TERM_PROGRAM=orchterm</code> in every terminal and answers the agent's support query. Besides that there is the simple <b>terminal bell</b> that almost any shell can send (it can't tell done from approval, so it's always <span style="color:var(--success)">green</span>).</p>
     <p class="dim">Measured by running each CLI in a real dev-app terminal (2026-12, macOS — claude 2.1.337 · codex 0.174.0 · grok 1.0.60 · agy 1.5.25).</p>
     <table class="kbds">
       <thead><tr><th>Agent</th><th>Live status (7501)</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done, needs attention. Card prompt/response text needs the <a href="#claude-plugin">claude notification plugin</a>.</td></tr>
+        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done, needs attention.</td></tr>
         <tr><td><code>codex</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done.</td></tr>
         <tr><td><code>grok</code></td><td><b style="color:var(--success)">✓</b></td><td>Working (with thinking/responding messages), done.</td></tr>
         <tr><td><code>antigravity</code></td><td><b style="color:var(--success)">✓</b></td><td>Working, done, needs attention (folder trust, sign-in).</td></tr>
@@ -174,110 +189,9 @@
     </table>
     <p class="dim">Remote shells over SSH don't receive <code>TERM_PROGRAM</code>, so codex or grok started there may not report live status.</p>
 
-    <!-- Agent panel -->
-    <h2 class="sec" id="agents"><span class="hash"></span> Agent panel — live status across all spaces</h2>
-    <p>Click the <span class="i" data-icon="bell"></span> <b>bell</b> at the top to open the <b>agent panel</b> on the right (the same spot as the SSH panel — only one of the two is open at a time). Clicking outside doesn't close it, so you can keep it open while you work, and it stays open across restarts.</p>
-    <ul>
-      <li><b>By space</b> (default) — every space with a running agent, in the same order as the top space bar (the current space is just labeled). Each row shows status, agent, tab, elapsed time and message (with a progress bar when reported).</li>
-      <li><b>By status</b> — working → done → waiting for input → running.</li>
-      <li><b>Notifications</b> — the card list from the old bell dropdown (clicking a card jumps to the tab and removes the card).</li>
-      <li><b>Needs attention</b> (approval, question, sign-in, error) stays pinned at the top in every view.</li>
-    </ul>
-    <p>With a remote PC connected, its agents appear in the same panel <b>grouped by PC</b> ("Office PC" below "This PC"). Click a remote row to jump to that PC's remote space (<a href="remote.html">Remote Orch term</a>).</p>
-    <figure class="fig"><div class="shot"><img class="shot-img" src="../assets/shots/en/agents-panel-remote.png" alt="Agent panel — this PC's agents by space, with an Office PC group below (Payments API: Webhook retries, More tests)" loading="lazy" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" /><div class="shot-cap">"Needs attention" pinned on top, this PC's spaces, then the connected Office PC group.</div></div></figure>
-    <p>The same status shows on <b>tabs</b> (left of the icon: spinning blue = working, orange = needs attention, red = error, green = done, hollow gray = waiting for input) and on <b>space chips</b> (counts of working, needs attention and error). Errors show in red on tabs, chips and cards.</p>
-    <p class="dim">Agents you started before updating need one restart to show status — an agent asks about support only when it starts. Restart claude in that tab (<code>--resume</code>); start codex or grok in a new tab.</p>
-    <p class="dim">Agents report only when their status changes, so right after the window reloads an agent may show as a gray "running" dot until its next change.</p>
-
-    <!-- claude notification plugin (optional) -->
-    <h2 class="sec" id="claude-plugin"><span class="hash"></span> Optional: the claude notification plugin — prompt and response on cards</h2>
-    <p>Status on tabs, chips and the panel works from the <a href="#signals">program status signal</a> alone, so <b>the plugin isn't required</b>. If you also want claude's <b>last prompt and response</b> on notification cards, install the <b>claude-code-warp plugin</b> (once, in a terminal).</p>
-    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin marketplace add warpdotdev/claude-code-warp</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin install warp@claude-code-warp</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p>claude tabs that were already open before installing pick it up only after <b>restarting claude</b>. The environment variables it needs (<code>WARP_*</code>) are added to every terminal automatically.</p>
-
-    <!-- Unified notification center -->
-    <h2 class="sec" id="center"><span class="hash"></span> Unified notification center — the top bell</h2>
-    <p>The <span class="i" data-icon="bell"></span> <b>bell</b> in the top titlebar gathers the done, attention and error signals from every Space and tab in one place (<b>main window only</b>). The card list now lives in the <a href="#agents">agent panel</a>'s "Notifications" view (the figure below shows the older dropdown). By the same rule as the tab badges, it collects only <b>done</b> and <b>waiting for approval/input</b>, and a red number badge shows the total count.</p>
-
-    <figure class="fig">
-      <div class="shot">
-        <div class="shot-chrome"><span class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="t">Top bell — notification dropdown</span><span class="badge danger">3</span></div>
-        <div class="shot-stage" style="padding:0">
-          <div class="app" style="height:340px">
-            <div class="titlebar">
-              <div class="tb-brand"><span class="tb-brand-icon">O</span><span class="tb-wordmark">Orch <b>term</b></span></div>
-              <div class="titlebar-spaces">
-                <div class="space-chip active"><span class="space-chip-num">1</span> Work</div>
-                <div class="space-chip"><span class="space-chip-num">2</span> Review</div>
-                <button class="space-chip-add">＋</button>
-              </div>
-              <div class="titlebar-title"></div>
-              <div class="titlebar-actions">
-                <button class="titlebar-btn nc-bell"><span data-icon="bell"></span><span class="nc-count">3</span></button>
-                <button class="titlebar-btn"><span data-icon="contrast"></span></button>
-              </div>
-              <div class="titlebar-controls">
-                <button class="titlebar-btn"><span data-icon="window-minimize"></span></button>
-                <button class="titlebar-btn"><span data-icon="window-maximize"></span></button>
-                <button class="titlebar-btn titlebar-close"><span data-icon="window-close"></span></button>
-              </div>
-
-              <div class="nc">
-                <div class="nc-head"><span class="ttl">Notifications</span><span class="cnt">3 items</span><button class="clr">Clear all</button></div>
-
-                <div class="nc-grp">Work <span class="num">· Space 1</span></div>
-                <div class="nc-card att">
-                  <div class="body">
-                    <div class="nm"><span class="bi att" data-icon="attention"></span> claude · refactor</div>
-                    <div class="msg"><span class="q">▸</span> Permission request — approve file write?</div>
-                  </div>
-                  <button class="x" data-icon="notification-close" title="Delete"></button>
-                </div>
-                <div class="nc-card done">
-                  <div class="body">
-                    <div class="nm"><span class="bi done" data-icon="attention"></span> claude · build</div>
-                    <div class="msg"><span class="q">◂</span> 12 tests passed · 0 lint</div>
-                  </div>
-                  <button class="x" data-icon="notification-close" title="Delete"></button>
-                </div>
-
-                <div class="nc-grp">Review <span class="num">· Space 2</span></div>
-                <div class="nc-card done">
-                  <div class="body">
-                    <div class="nm"><span class="bi done" data-icon="attention"></span> gemini · docs</div>
-                    <div class="msg ph">Agent done</div>
-                  </div>
-                  <button class="x" data-icon="notification-close" title="Delete"></button>
-                </div>
-              </div>
-            </div>
-
-            <div class="body">
-              <div class="main-col">
-                <div class="pane active-pane">
-                  <div class="pane-tabbar">
-                    <div class="pane-tabs">
-                      <div class="tab active"><span class="tab-icon" data-icon="terminal"></span><span class="tab-label">pwsh</span></div>
-                    </div>
-                    <div class="pane-actions"><button class="pane-act" data-icon="split-vertical"></button><button class="pane-act" data-icon="close"></button></div>
-                  </div>
-                  <div class="pane-content"><div class="term-pane-terminal"><div class="term"><span class="a">PS</span> <span class="c">~</span><span class="d">&gt;</span> <span class="d"># open the bell and the done/attention from every Space and tab is in one list</span>
-<span class="a">PS</span> <span class="c">~</span><span class="d">&gt;</span> <span class="cursor"></span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shot-cap"><span class="n">①</span> <span class="i dim" data-icon="bell"></span> Bell + <b>red count</b> (total) → click for the dropdown. <span class="n">②</span> The card's <b>left color stripe</b> = <span style="color:var(--success)">done</span>/<span style="color:var(--attention)">attention</span>, grouped by Space. <span class="n">③</span> The <span class="i dim" data-icon="notification-close"></span> X deletes just that card · header <b>Clear all</b>.</div>
-      </div>
-    </figure>
-
-    <p class="dim">Notifications are kept in memory only, so they clear when the app restarts, and they stack up to 100. Embedded popup windows have no bell; the main window aggregates everything.</p>
-
     <!-- Card contents -->
     <h2 class="sec" id="cards"><span class="hash"></span> Card contents</h2>
-    <p>The card's last prompt and response (~20 chars each) are filled in only for agents that send the content along, like <code>claude</code>. When only a bell rang, there's no content, so it shows the <b>Agent done</b> placeholder.</p>
+    <p>In the agent panel's Notifications view, a card's last prompt and response (~20 chars each) are filled in only for agents that send the content along, like <code>claude</code>. When only a bell rang, there's no content, so it shows the <b>Agent done</b> placeholder.</p>
 
     <figure class="fig">
       <div class="shot">
@@ -316,7 +230,7 @@
         <tr><td>Red count badge</td><td>Current total card count</td></tr>
       </tbody>
     </table>
-    <p>Conversely, if you <b>look at the tab directly</b> without going through the card, that tab's badge and its bell card disappear together — you've already seen it, so there's no reason for the notification to linger. Flipping quickly through tabs doesn't close an open dropdown each time.</p>
+    <p>Conversely, if you <b>look at the tab directly</b> without going through the card, that tab's badge and its bell card disappear together — you've already seen it, so there's no reason for the notification to linger.</p>
 
     <div class="related">
       <h4>Related features</h4>

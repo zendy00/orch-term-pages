@@ -120,7 +120,22 @@
 
     <p class="eyebrow"><span class="hash"></span> 그 외 · 시스템 · 완료 배지 · 알림</p>
     <h1 class="page-title">완료 배지 · 알림</h1>
-    <p class="lede">다른 탭에서 돌던 AI 에이전트가 작업을 끝내면, <b>그 탭이 보이지 않을 때</b> 탭에 색 딩벳을 깜빡여 알리고, 상단 <span class="i" data-icon="bell"></span> <b>종</b>이 모든 Space·탭의 완료·주의 신호를 한곳에 모읍니다.</p>
+    <p class="lede">다른 탭에서 돌던 AI 에이전트가 작업을 끝내면, <b>그 탭이 보이지 않을 때</b> 탭에 색 딩벳을 깜빡여 알리고, 상단 <span class="i" data-icon="bell"></span> <b>종</b>을 누르면 열리는 <b>에이전트 패널</b>에서 모든 스페이스의 에이전트 상태와 알림을 한곳에서 봅니다.</p>
+
+    <!-- 에이전트 패널 -->
+    <h2 class="sec" id="agents"><span class="hash"></span> 에이전트 패널 — 모든 스페이스의 지금 상태</h2>
+    <p>상단 <span class="i" data-icon="bell"></span> <b>종</b>을 누르면 오른쪽에 <b>에이전트 패널</b>이 열립니다(SSH 패널과 같은 자리 — 둘 중 하나만 열립니다). 바깥을 눌러도 닫히지 않아 켜 둔 채 일할 수 있고, 열림 상태는 재시작 뒤에도 유지됩니다.</p>
+    <ul>
+      <li><b>스페이스별</b>(기본) — 에이전트가 도는 스페이스를 모두, 상단 스페이스 순서 그대로(지금 스페이스엔 표시만 붙음). 줄마다 상태·에이전트·탭·경과 시간·메시지(있으면 진행률 막대).</li>
+      <li><b>상태별</b> — 작업 중 → 완료 → 입력 대기 → 실행 중 순.</li>
+      <li><b>알림</b> — 완료·승인·입력 대기 카드 목록(카드를 누르면 그 탭으로 이동하고 카드가 지워집니다). 종의 빨간 숫자 배지가 카드 개수이고, 카드는 최대 100건까지 메모리에만 보관해 앱을 재시작하면 비워집니다.</li>
+      <li><b>확인 필요</b>(승인·질문·로그인·오류)는 어느 보기에서든 맨 위에 고정됩니다.</li>
+    </ul>
+    <p>원격 PC를 연결해 두면 그 PC의 에이전트도 <b>PC별 묶음</b>(「이 PC」 아래에 「회사 PC」)으로 함께 보입니다. 원격 PC 줄을 누르면 그 PC의 원격 공간으로 갑니다(<a href="remote.html">원격 오크텀</a>).</p>
+    <figure class="fig"><div class="shot"><img class="shot-img" src="./assets/shots/agents-panel-remote.png" alt="에이전트 패널 — 이 PC의 스페이스별 에이전트 아래에 회사 PC 묶음(결제 API: 웹훅 재시도·시험 보강)" loading="lazy" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" /><div class="shot-cap">맨 위 「확인 필요」, 그 아래 이 PC의 스페이스들, 그리고 연결된 회사 PC 묶음.</div></div></figure>
+    <p>같은 상태가 <b>탭</b>(아이콘 왼쪽: 도는 파란 원 = 작업 중, 주황 = 확인 필요, 빨강 = 오류, 초록 = 완료, 속 빈 회색 = 입력 대기)과 <b>스페이스 칩</b>(작업 중·확인 필요·오류 개수)에도 보입니다. 오류는 탭·칩·카드에 빨강으로 표시됩니다.</p>
+    <p class="dim">업데이트 전에 켜 둔 에이전트는 한 번 다시 시작해야 상태가 보입니다 — 에이전트는 켜질 때만 지원 여부를 묻습니다. claude는 그 탭에서 다시 시작(<code>--resume</code>), codex·grok은 새 탭에서 띄우세요.</p>
+    <p class="dim">에이전트는 상태가 바뀔 때만 알리므로, 화면을 새로 불러온 직후에는 다음 변화 전까지 「실행 중」 회색 점으로 보일 수 있습니다.</p>
 
     <!-- 완료 배지 -->
     <h2 class="sec" id="badge"><span class="hash"></span> 완료 배지 — 비활성 탭</h2>
@@ -160,12 +175,12 @@
 
     <!-- 에이전트별 지원 -->
     <h2 class="sec" id="signals"><span class="hash"></span> 에이전트별 지원</h2>
-    <p>에이전트가 상태를 알리는 방법은 세 가지입니다. <b>프로그램 상태 신호(OSC 7501)</b>는 작업 중·확인 필요(승인·질문·로그인)·오류·완료·입력 대기를 모두 알려 주는 가장 정확한 신호이고, 오크텀은 이 신호를 받으려고 모든 터미널에 <code>TERM_PROGRAM=orchterm</code>을 넣고 에이전트의 지원 여부 질문에 답합니다. 그 밖에 마지막 프롬프트·응답을 담는 <b>claude 알림 신호</b>(OSC 777, 플러그인 필요)와, 거의 모든 셸이 보낼 수 있는 단순한 <b>터미널 벨</b>(완료/승인을 구분 못 해 항상 <span style="color:var(--success)">초록</span>)이 있습니다.</p>
+    <p>에이전트가 상태를 알리는 방법은 두 가지입니다. <b>프로그램 상태 신호(OSC 7501)</b>는 작업 중·확인 필요(승인·질문·로그인)·오류·완료·입력 대기를 모두 알려 주는 가장 정확한 신호이고, 오크텀은 이 신호를 받으려고 모든 터미널에 <code>TERM_PROGRAM=orchterm</code>을 넣고 에이전트의 지원 여부 질문에 답합니다. 그 밖에 거의 모든 셸이 보낼 수 있는 단순한 <b>터미널 벨</b>(완료/승인을 구분 못 해 항상 <span style="color:var(--success)">초록</span>)이 있습니다.</p>
     <p class="dim">각 CLI를 실제 dev 앱 터미널에서 돌려 측정한 결과입니다(2026-12, macOS — claude 2.1.337 · codex 0.174.0 · grok 1.0.60 · agy 1.5.25).</p>
     <table class="kbds">
       <thead><tr><th>에이전트</th><th>지금 상태(7501)</th><th>비고</th></tr></thead>
       <tbody>
-        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료·확인 필요. 카드의 프롬프트·응답은 <a href="#claude-plugin">claude 알림 플러그인</a>이 있을 때 붙습니다.</td></tr>
+        <tr><td><code>claude</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료·확인 필요.</td></tr>
         <tr><td><code>codex</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료.</td></tr>
         <tr><td><code>grok</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중(생각 중·응답 중 메시지 포함)·완료.</td></tr>
         <tr><td><code>antigravity</code></td><td><b style="color:var(--success)">✓</b></td><td>작업 중·완료·확인 필요(폴더 신뢰·로그인).</td></tr>
@@ -174,110 +189,9 @@
     </table>
     <p class="dim">SSH로 접속한 원격 셸에는 <code>TERM_PROGRAM</code>이 넘어가지 않아, 원격에서 띄운 codex·grok은 지금 상태를 보내지 않을 수 있습니다.</p>
 
-    <!-- 에이전트 패널 -->
-    <h2 class="sec" id="agents"><span class="hash"></span> 에이전트 패널 — 모든 스페이스의 지금 상태</h2>
-    <p>상단 <span class="i" data-icon="bell"></span> <b>종</b>을 누르면 오른쪽에 <b>에이전트 패널</b>이 열립니다(SSH 패널과 같은 자리 — 둘 중 하나만 열립니다). 바깥을 눌러도 닫히지 않아 켜 둔 채 일할 수 있고, 열림 상태는 재시작 뒤에도 유지됩니다.</p>
-    <ul>
-      <li><b>스페이스별</b>(기본) — 에이전트가 도는 스페이스를 모두, 상단 스페이스 순서 그대로(지금 스페이스엔 표시만 붙음). 줄마다 상태·에이전트·탭·경과 시간·메시지(있으면 진행률 막대).</li>
-      <li><b>상태별</b> — 작업 중 → 완료 → 입력 대기 → 실행 중 순.</li>
-      <li><b>알림</b> — 예전 종 드롭다운의 카드 목록(카드를 누르면 그 탭으로 이동하고 카드가 지워집니다).</li>
-      <li><b>확인 필요</b>(승인·질문·로그인·오류)는 어느 보기에서든 맨 위에 고정됩니다.</li>
-    </ul>
-    <p>원격 PC를 연결해 두면 그 PC의 에이전트도 <b>PC별 묶음</b>(「이 PC」 아래에 「회사 PC」)으로 함께 보입니다. 원격 PC 줄을 누르면 그 PC의 원격 공간으로 갑니다(<a href="remote.html">원격 오크텀</a>).</p>
-    <figure class="fig"><div class="shot"><img class="shot-img" src="./assets/shots/agents-panel-remote.png" alt="에이전트 패널 — 이 PC의 스페이스별 에이전트 아래에 회사 PC 묶음(결제 API: 웹훅 재시도·시험 보강)" loading="lazy" style="max-width:312px;display:block;margin:0 auto;border-radius:var(--r-md)" /><div class="shot-cap">맨 위 「확인 필요」, 그 아래 이 PC의 스페이스들, 그리고 연결된 회사 PC 묶음.</div></div></figure>
-    <p>같은 상태가 <b>탭</b>(아이콘 왼쪽: 도는 파란 원 = 작업 중, 주황 = 확인 필요, 빨강 = 오류, 초록 = 완료, 속 빈 회색 = 입력 대기)과 <b>스페이스 칩</b>(작업 중·확인 필요·오류 개수)에도 보입니다. 오류는 탭·칩·카드에 빨강으로 표시됩니다.</p>
-    <p class="dim">업데이트 전에 켜 둔 에이전트는 한 번 다시 시작해야 상태가 보입니다 — 에이전트는 켜질 때만 지원 여부를 묻습니다. claude는 그 탭에서 다시 시작(<code>--resume</code>), codex·grok은 새 탭에서 띄우세요.</p>
-    <p class="dim">에이전트는 상태가 바뀔 때만 알리므로, 화면을 새로 불러온 직후에는 다음 변화 전까지 「실행 중」 회색 점으로 보일 수 있습니다.</p>
-
-    <!-- claude 알림 플러그인 (선택) -->
-    <h2 class="sec" id="claude-plugin"><span class="hash"></span> 선택: claude 알림 플러그인 — 카드에 프롬프트·응답 붙이기</h2>
-    <p>탭·칩·패널의 상태 표시는 <a href="#signals">프로그램 상태 신호</a>만으로 동작하므로 <b>플러그인은 필요 없습니다</b>. 다만 알림 카드에 claude의 <b>마지막 프롬프트·응답</b>을 함께 보고 싶다면 <b>claude-code-warp 플러그인</b>을 설치하세요(터미널에서 한 번).</p>
-    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin marketplace add warpdotdev/claude-code-warp</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <div class="cmdrow"><pre class="cmd"><span class="p">$</span> claude plugin install warp@claude-code-warp</pre><button class="copy-btn" type="button" aria-label="명령어 복사" title="복사"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
-    <p>설치 전에 이미 열려 있던 claude 탭은 <b>claude를 다시 시작해야</b> 적용됩니다. 필요한 환경변수(<code>WARP_*</code>)는 앱이 모든 터미널에 자동으로 넣어 줍니다.</p>
-
-    <!-- 통합 알림센터 -->
-    <h2 class="sec" id="center"><span class="hash"></span> 통합 알림센터 — 상단 종</h2>
-    <p>상단 타이틀바의 <span class="i" data-icon="bell"></span> <b>종</b>은 모든 Space·탭의 완료·주의·오류 신호를 한곳에 모읍니다(<b>메인 창 전용</b>). 카드 목록은 이제 <a href="#agents">에이전트 패널</a>의 「알림」 보기에 있습니다(아래 그림은 예전 드롭다운 모습). 탭 배지와 같은 기준으로 <b>완료</b>와 <b>승인·입력 대기</b>만 모으고, 빨간 숫자 배지가 총 개수를 보여줍니다.</p>
-
-    <figure class="fig">
-      <div class="shot">
-        <div class="shot-chrome"><span class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="t">상단 종 — 알림 드롭다운</span><span class="badge danger">3</span></div>
-        <div class="shot-stage" style="padding:0">
-          <div class="app" style="height:340px">
-            <div class="titlebar">
-              <div class="tb-brand"><span class="tb-brand-icon">O</span><span class="tb-wordmark">Orch <b>term</b></span></div>
-              <div class="titlebar-spaces">
-                <div class="space-chip active"><span class="space-chip-num">1</span> 작업</div>
-                <div class="space-chip"><span class="space-chip-num">2</span> 리뷰</div>
-                <button class="space-chip-add">＋</button>
-              </div>
-              <div class="titlebar-title"></div>
-              <div class="titlebar-actions">
-                <button class="titlebar-btn nc-bell"><span data-icon="bell"></span><span class="nc-count">3</span></button>
-                <button class="titlebar-btn"><span data-icon="contrast"></span></button>
-              </div>
-              <div class="titlebar-controls">
-                <button class="titlebar-btn"><span data-icon="window-minimize"></span></button>
-                <button class="titlebar-btn"><span data-icon="window-maximize"></span></button>
-                <button class="titlebar-btn titlebar-close"><span data-icon="window-close"></span></button>
-              </div>
-
-              <div class="nc">
-                <div class="nc-head"><span class="ttl">알림</span><span class="cnt">3건</span><button class="clr">전체 삭제</button></div>
-
-                <div class="nc-grp">작업 <span class="num">· Space 1</span></div>
-                <div class="nc-card att">
-                  <div class="body">
-                    <div class="nm"><span class="bi att" data-icon="attention"></span> claude · refactor</div>
-                    <div class="msg"><span class="q">▸</span> 권한 요청 — 파일 쓰기 승인?</div>
-                  </div>
-                  <button class="x" data-icon="notification-close" title="삭제"></button>
-                </div>
-                <div class="nc-card done">
-                  <div class="body">
-                    <div class="nm"><span class="bi done" data-icon="attention"></span> claude · build</div>
-                    <div class="msg"><span class="q">◂</span> 테스트 12개 통과 · 린트 0</div>
-                  </div>
-                  <button class="x" data-icon="notification-close" title="삭제"></button>
-                </div>
-
-                <div class="nc-grp">리뷰 <span class="num">· Space 2</span></div>
-                <div class="nc-card done">
-                  <div class="body">
-                    <div class="nm"><span class="bi done" data-icon="attention"></span> gemini · docs</div>
-                    <div class="msg ph">에이전트 완료</div>
-                  </div>
-                  <button class="x" data-icon="notification-close" title="삭제"></button>
-                </div>
-              </div>
-            </div>
-
-            <div class="body">
-              <div class="main-col">
-                <div class="pane active-pane">
-                  <div class="pane-tabbar">
-                    <div class="pane-tabs">
-                      <div class="tab active"><span class="tab-icon" data-icon="terminal"></span><span class="tab-label">pwsh</span></div>
-                    </div>
-                    <div class="pane-actions"><button class="pane-act" data-icon="split-vertical"></button><button class="pane-act" data-icon="close"></button></div>
-                  </div>
-                  <div class="pane-content"><div class="term-pane-terminal"><div class="term"><span class="a">PS</span> <span class="c">~</span><span class="d">&gt;</span> <span class="d"># 종을 열면 모든 Space·탭의 완료·주의가 한 목록에</span>
-<span class="a">PS</span> <span class="c">~</span><span class="d">&gt;</span> <span class="cursor"></span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shot-cap"><span class="n">①</span> <span class="i dim" data-icon="bell"></span> 종 + <b>빨간 카운트</b>(총 개수) → 클릭하면 드롭다운. <span class="n">②</span> 카드 <b>좌측 색띠</b> = <span style="color:var(--success)">완료</span>/<span style="color:var(--attention)">주의</span>, Space별로 묶입니다. <span class="n">③</span> <span class="i dim" data-icon="notification-close"></span> X로 카드만 삭제 · 헤더 <b>전체 삭제</b>.</div>
-      </div>
-    </figure>
-
-    <p class="dim">알림은 메모리에만 보관해 앱을 재시작하면 비워지고, 최대 100건까지 쌓입니다. 임베디드 팝업 창에는 종이 없고 메인 창이 전체를 집계합니다.</p>
-
     <!-- 카드 내용 -->
     <h2 class="sec" id="cards"><span class="hash"></span> 카드 내용</h2>
-    <p>카드의 마지막 프롬프트·응답(각 ~20자)은 <code>claude</code>처럼 내용을 함께 보내는 에이전트에서만 채워집니다. 벨만 울린 경우엔 내용이 없어 <b>에이전트 완료</b> 플레이스홀더로 표시됩니다.</p>
+    <p>에이전트 패널 「알림」 보기의 카드에서 마지막 프롬프트·응답(각 ~20자)은 <code>claude</code>처럼 내용을 함께 보내는 에이전트에서만 채워집니다. 벨만 울린 경우엔 내용이 없어 <b>에이전트 완료</b> 플레이스홀더로 표시됩니다.</p>
 
     <figure class="fig">
       <div class="shot">
@@ -316,7 +230,7 @@
         <tr><td>빨간 카운트 배지</td><td>현재 카드 총 개수</td></tr>
       </tbody>
     </table>
-    <p>반대로 카드를 거치지 않고 <b>탭을 직접 봐도</b> 그 탭의 배지와 종 카드가 함께 사라집니다 — 이미 봤으니 알림이 남을 이유가 없습니다. 탭을 빠르게 넘겨도 열린 드롭다운이 그때마다 닫히지는 않습니다.</p>
+    <p>반대로 카드를 거치지 않고 <b>탭을 직접 봐도</b> 그 탭의 배지와 종 카드가 함께 사라집니다 — 이미 봤으니 알림이 남을 이유가 없습니다.</p>
 
     <div class="related">
       <h4>관련 기능</h4>

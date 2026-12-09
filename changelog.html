@@ -355,7 +355,7 @@
       <div class="cl-ver"><span class="v">v0.10.2</span><span class="d">2026-10-01</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>인앱 브라우저에서 로그인할 때 "허용"을 누르면 빈 화면만 남던 문제</b> 수정 — Claude 등의 로그인 팝업을 같은 탭 안에서 열다 보니 결과를 원래 페이지로 돌려줄 수 없었습니다. 이제 로그인 팝업은 진짜 새 창으로 열리고, 끝나면 저절로 닫히며 원래 페이지에 로그인이 반영됩니다(<a href="browser.html">인앱 브라우저</a>)</span></li>
-        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Claude 완료·승인 알림이 아예 오지 않을 때 원인 안내</b> — Claude의 알림(탭 배지·Space 표시·벨)은 알림 플러그인(<code>claude-code-warp</code>)이 보냅니다. 플러그인이 없거나 꺼져 있으면 알림이 하나도 오지 않아 고장처럼 보였습니다. 이제 벨에 <b><code>!</code></b>가 표시되고, 벨을 열면 설치 명령과 <b>"터미널에서 실행"</b> 버튼이 나옵니다(<a href="notifications.html#claude-plugin">알림</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Claude 완료·승인 알림이 아예 오지 않을 때 원인 안내</b> — Claude의 알림(탭 배지·Space 표시·벨)은 알림 플러그인(<code>claude-code-warp</code>)이 보냅니다. 플러그인이 없거나 꺼져 있으면 알림이 하나도 오지 않아 고장처럼 보였습니다. 이제 벨에 <b><code>!</code></b>가 표시되고, 벨을 열면 설치 명령과 <b>"터미널에서 실행"</b> 버튼이 나옵니다(<a href="notifications.html#signals">알림</a>)</span></li>
         <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>AI 에이전트 게이트웨이의 무인 호출 신뢰성 개선</b> — 수만 자짜리 긴 입력이 잘려 빈 응답이 나던 문제, 같은 입력이 두세 번 들어가던 문제, Enter가 먹히지 않아 멈춰 있던 문제를 고쳤습니다. 실패하면 사유를 OpenAI 형식(<code>{"error":{"message":…}}</code>)으로 함께 돌려줍니다(<a href="gateway.html">게이트웨이</a>)</span></li>
       </ul>
       <p class="cl-note">이번 업데이트는 <b>실행 중인 터미널을 끊지 않습니다</b>.</p>
