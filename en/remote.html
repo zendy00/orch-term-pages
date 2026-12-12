@@ -56,7 +56,7 @@
     <h1 class="page-title">Remote Orch term</h1>
     <p class="lede">Pair the Orch term on your home PC with the one on your work PC <b>over Tailscale</b>, so the claude or codex on one PC can exchange <b>messages and files (screenshots, logs, large files)</b> with the agents on the other. Windows and macOS can be mixed freely.</p>
 
-    <div class="warn"><b>Messages and files are the basics; devices with "Allow terminal" on also get a remote space.</b> Besides agent messages and files, turning on "Allow terminal" per device on the receiving PC lets the home PC view that PC's terminal tabs and its <b>files, Git, search, to-dos and notes</b> (<a href="#workspace">section below</a>). The feature is off on Linux (the settings section is hidden).</div>
+    <div class="warn"><b>Messages and files are the basics; devices with "Allow terminal" on also get a remote space.</b> Besides agent messages and files, turning on "Allow terminal" per device on the receiving PC lets the home PC view that PC's terminal tabs and its <b>files, Git, search, to-dos and notes</b> (<a href="#workspace">section below</a>). You can also send photos and files from your phone (the Orch term mobile app) to the PC (<a href="#phone-files">section below</a>). The feature is off on Linux (the settings section is hidden).</div>
 
     <h2 class="sec" id="what"><span class="hash"></span> What it does</h2>
     <ul>
@@ -103,7 +103,7 @@
       <figure class="fig"><div class="shot"><img class="shot-img" src="../assets/shots/en/remote-setup-2-receive.png" alt="Listening addresses shown after turning receiving on" loading="lazy" /><div class="shot-cap">It listens only on Tailscale addresses, never on the office network or the internet. (Example addresses)</div></div></figure>
     </li>
     <li class="step">
-      <div class="step-h"><span class="who host">Receiving PC</span> "Pair new device…" → confirm it's you</div>
+      <div class="step-h"><span class="who host">Receiving PC</span> "Pair a new device…" → confirm it's you</div>
       <p>Confirm with Touch ID (macOS) or Windows Hello, and a pairing window opens that accepts <b>one request, for 2 minutes</b>. The time left is shown; do the next step within it, or press the button again later.</p>
       <figure class="fig"><div class="shot"><img class="shot-img" src="../assets/shots/en/remote-setup-3-pairwin.png" alt="Pairing window open with the time left" loading="lazy" /><div class="shot-cap">"The pairing window is open" — now send the request from the connecting PC.</div></div></figure>
     </li>
@@ -167,6 +167,9 @@
       <li>A file <b>over 100 MiB</b> needs a confirmation on the PC where a person is. The <b>per-file limit is 2 GiB by default</b> (you can lower it in settings).</li>
       <li><b>Sensitive files are blocked by default:</b> <code>~/.ssh</code>, cloud and tool credentials (<code>~/.aws</code>, <code>~/.kube</code>, …), agent settings and tokens (<code>~/.claude</code>, <code>~/.codex</code>, …), browser profiles, the Orch term data folder, and secret files like <code>.env</code>, <code>*.pem</code>, <code>id_*</code>. Symlinks are <b>followed to the real path</b> before checking, so you can't smuggle a file through a link.</li>
     </ul>
+
+    <h2 class="sec" id="phone-files"><span class="hash"></span> Sending files from your phone to the PC</h2>
+    <p>In the Orch term mobile app, tap the <b>⇪ (send files)</b> button at the top right of the PC screen and pick <b>photos and videos</b> or <b>files</b> (up to 20 at a time, 200 MB each) to send them to the paired PC. The PC saves them without a prompt in <b>"Orch term Phone/&lt;date&gt;" inside the Downloads folder</b> ("오크텀 휴대폰" on a Korean-language UI) and notifies you with the bell and a toast ("Open folder"). Files travel on a separate connection, so the terminal does not slow down while sending, and a dropped connection resumes from where it stopped. Fully quitting the app discards what is still queued. The audit log keeps only the name, size, and hash, never the content, and received files carry the macOS and Windows "downloaded file" mark.</p>
 
     <h2 class="sec" id="workspace"><span class="hash"></span> Viewing the host PC's files, Git, search, to-dos and notes from a remote space</h2>
     <p>When you turn on <b>Settings → Remote access → "Allow terminal" for a device</b> on the receiving PC (e.g. the work PC; identity check required), the client PC (home PC) gets that PC's <b>remote space</b> in its title bar. While you are viewing a remote space, it is not only the terminal — <b>the sidebar and file viewing point at the host PC too.</b> There is nothing extra to turn on: "Allow terminal" <b>also covers viewing and editing files, Git changes, search, to-dos and notes</b>.</p>
