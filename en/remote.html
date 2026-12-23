@@ -168,7 +168,7 @@
       <li><b>Sensitive files are blocked by default:</b> <code>~/.ssh</code>, cloud and tool credentials (<code>~/.aws</code>, <code>~/.kube</code>, …), agent settings and tokens (<code>~/.claude</code>, <code>~/.codex</code>, …), browser profiles, the Orch term data folder, and secret files like <code>.env</code>, <code>*.pem</code>, <code>id_*</code>. Symlinks are <b>followed to the real path</b> before checking, so you can't smuggle a file through a link.</li>
     </ul>
 
-    <h2 class="sec" id="phone-files"><span class="hash"></span> Sending files from your phone to the PC</h2>
+    <h2 class="sec" id="phone-files" data-toc="Sending files from your phone to the PC"><span class="hash"></span> Sending files from your phone to the PC <a class="badge phase" href="auto-update.html#beta">0.19 beta</a></h2>
     <p>In the Orch term mobile app, tap the <b>⇪ (send files)</b> button at the top right of the PC screen and pick <b>photos and videos</b> or <b>files</b> (up to 20 at a time, 200 MB each) to send them to the paired PC. The PC saves them without a prompt in <b>"Orch term Phone/&lt;date&gt;" inside the Downloads folder</b> ("오크텀 휴대폰" on a Korean-language UI) and notifies you with the bell and a toast ("Open folder"). Files travel on a separate connection, so the terminal does not slow down while sending, and a dropped connection resumes from where it stopped. Fully quitting the app discards what is still queued. The audit log keeps only the name, size, and hash, never the content, and received files carry the macOS and Windows "downloaded file" mark.</p>
 
     <h2 class="sec" id="workspace"><span class="hash"></span> Viewing the host PC's files, Git, search, to-dos and notes from a remote space</h2>

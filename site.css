@@ -157,6 +157,8 @@ h2.sec .hash::before { height: 22px; vertical-align: -3px; margin-right: 12px; }
 h2.sec { font-family: var(--display); font-size: 27px; font-weight: 700; letter-spacing: -.025em;
   color: var(--text-strong); margin: 52px 0 6px; padding-top: 22px; border-top: 1px solid var(--line-faint); scroll-margin-top: 80px; }
 /* h2.sec 마커는 위 .hash 액센트 바로 대체됨 */
+/* 아직 정식판에 없는 기능(「0.19 베타」) — 누르면 베타 받는 방법으로. 정식 승격 때 뺀다(release-tagging MUST 8). */
+a.badge { font-family: inherit; font-weight: 600; letter-spacing: 0; line-height: 1.5; vertical-align: middle; white-space: nowrap; text-decoration: none; }
 h3.sub { font-size: 17px; font-weight: 600; color: var(--text-strong); margin: 30px 0 6px; }
 .content p { color: var(--text); margin: 12px 0; }
 .content p.dim { color: var(--text-dim); }
