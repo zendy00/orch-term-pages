@@ -137,6 +137,23 @@
     <p class="dim">Agents you started before updating need one restart to show status — an agent asks about support only when it starts. Restart claude in that tab (<code>--resume</code>); start codex or grok in a new tab.</p>
     <p class="dim">Agents report only when their status changes, so right after the window reloads an agent may show as a gray "running" dot until its next change.</p>
 
+    <!-- Agent board -->
+    <h2 class="sec" id="board" data-toc="Agent board"><span class="hash"></span> Agent board — goals and tasks on one screen <a class="badge phase" href="auto-update.html#beta">Coming in the next version</a></h2>
+    <p>Click the <b>Agent board</b> button next to the bell at the top to lay out every agent as a card. Without opening tabs one by one, you see each agent's <b>goal, current work, and what is done and left</b>. Click a card to go to its tab; press <kbd>Esc</kbd> to close the board.</p>
+    <ul>
+      <li><b>Order</b> — needs attention (errors, approvals) → working → done → idle.</li>
+      <li><b>Tasks</b> — Claude's task list is shown as is. For Codex, or Claude without a list, steps found in the conversation are shown with a “From summary” label.</li>
+      <li><b>Agents summarized</b> — Claude and Codex. Other agents show only the chat title, status and message; SSH tabs show only status and message.</li>
+      <li><b>Remote PCs and phone</b> — agents on connected remote PCs appear too. In the Orch term mobile app, <b>Board</b> in the bottom menu shows the same content.</li>
+    </ul>
+    <p>The goal and current work are AI summaries of the conversation, so they can be wrong. The first time you open the board it asks <b>what should write the summaries</b>, and nothing is sent until you choose. Change it any time in Settings → Terminal → “Board summaries”.</p>
+    <ul>
+      <li><b>Claude</b> — summarizes with the subscription you already use (macOS and Windows). It never runs on an API key and pauses once 80% of a limit is used. If extra usage billing is on for your subscription, extra charges can't be ruled out completely.</li>
+      <li><b>External model</b> — summarizes with an OpenAI-compatible server you set up. You pay any server costs.</li>
+      <li><b>Off</b> — sends nothing and shows only chat titles and tasks.</li>
+    </ul>
+    <p class="dim">For each Claude and Codex conversation running on this PC, up to 6,000 characters are sent to the option you chose: the first request, recent requests, and the latest replies. Files read by the agent and command output are left out, but anything written in your requests or the agent's replies is sent along. Nothing is sent unless you are viewing the board on a PC or phone.</p>
+
     <!-- Done badge -->
     <h2 class="sec" id="badge"><span class="hash"></span> Done badge — inactive tabs</h2>
     <p>When you work across many tabs, it's easy to miss when an agent running in another tab (<code>claude</code>·<code>codex</code>·<code>gemini</code>·<code>antigravity</code>) finished. When a <b>terminal tab you aren't looking at (inactive)</b> receives a done signal, it blinks a colored dingbat next to the tab icon — <span style="color:var(--success)">green</span> means the work is done, <span style="color:var(--attention)">orange</span> means it's waiting for approval or input. As soon as you look at that tab again, the badge disappears.</p>
