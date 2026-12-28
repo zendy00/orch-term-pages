@@ -32,7 +32,9 @@
     "auto-update": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v5h-5"/></svg>',
     notifications: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>',
     sessions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.6a9 9 0 1 0 3-3.4M3 1.5v4.2h4.2"/><path d="M12 7.5V12l3 1.9"/></svg>',
-    changelog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3M16 3v3M4.5 7.5h15V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19z"/><path d="M8 12h8M8 16h5"/></svg>'
+    changelog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3M16 3v3M4.5 7.5h15V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19z"/><path d="M8 12h8M8 16h5"/></svg>',
+    support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 16.8v.2"/></svg>',
+    privacy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>'
   };
 
   /* 최신 릴리즈 버전 — 항목의 updated가 이 값과 같은 x.y 버전대(예: 0.17.0·0.17.1)면 좌측 목록에 NEW 뱃지를 단다.
@@ -76,7 +78,9 @@
       { page: "persistence",  href: "persistence.html",  label: "저장 · 백업",          en: "Storage · Backup" },
       { page: "auto-update",  href: "auto-update.html",  label: "자동 업데이트",        en: "Auto-update", updated: "0.16.0" },
       { page: "notifications",href: "notifications.html",label: "완료 배지 · 알림",     en: "Done badges · Notifications", updated: "0.19.13" },
-      { page: "changelog",    href: "changelog.html",    label: "변경 이력",            en: "Changelog" }
+      { page: "changelog",    href: "changelog.html",    label: "변경 이력",            en: "Changelog" },
+      { page: "support",      href: "support.html",      label: "모바일 앱 도움말 · 문의", en: "Mobile app help · Contact", updated: "0.19.13" },
+      { page: "privacy",      href: "privacy.html",      label: "개인정보 처리방침 (모바일 앱)", en: "Privacy Policy (mobile app)", updated: "0.19.13" }
     ]}
   ];
 

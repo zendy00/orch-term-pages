@@ -25,6 +25,8 @@ Base URL: https://zendy00.github.io/orch-term-pages/
 - [SSH](https://zendy00.github.io/orch-term-pages/en/ssh.html): remote shell and SSH workflows.
 - [Remote Orch term](https://zendy00.github.io/orch-term-pages/en/remote.html): pair two PCs over Tailscale (macOS and Windows): open the other PC's terminal tabs, files and Git from this PC, paste images, get agent alerts, and exchange agent messages and files, with Tailnet Lock, ACL, identity-check, and host lock-screen guidance.
 - [Browser Mirror](https://zendy00.github.io/orch-term-pages/en/mirror.html): visible browser mirroring for web tasks.
+- [Mobile app help](https://zendy00.github.io/orch-term-pages/en/support.html): getting started with the iPhone and Android app, connection troubleshooting, and contact.
+- [Mobile app privacy policy](https://zendy00.github.io/orch-term-pages/en/privacy.html): what the mobile app stores and sends.
 
 ## Discovery Files
 
