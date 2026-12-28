@@ -76,10 +76,31 @@
     <p class="lede">New features and fixes per version. With <a href="auto-update.html">auto-update</a> (since v0.1.23) on, a new release is announced via a titlebar banner and installed in one step. Each release note is generated automatically from <b>Conventional Commits</b>.</p>
     <p class="cl-note">Legend — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> new feature · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> bug fix · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> performance. Dates are based on the tag creation date.</p>
 
-    <h2 class="sec" id="v0180"><span class="hash"></span> 0.18.0 — Agent status at a glance · Agents on paired PCs · ⌘+click file paths · macOS notarization</h2>
+    <h2 class="sec" id="v01913"><span class="hash"></span> 0.19.13 — Agent board · Task progress · Image thumbnails in the terminal · Reopen closed Spaces</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.18.0</span><span class="d">2026-12-09</span><span class="latest">Latest</span></div>
+      <div class="cl-ver"><span class="v">v0.19.13</span><span class="d">2026-12-27</span><span class="latest">Latest</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Agent board</b> — the agent board button in the title bar shows every agent's goal, what it's doing now, and which tasks are done or left, all on one screen. Choose Claude (your subscription), an external model, or Off for the summaries; no conversation is sent anywhere until you choose (<a href="notifications.html#board">Agent board</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Claude task progress</b> — when Claude works through several steps, the agent panel on the right shows a progress bar with the number done (9/13). Orch term adds its own entries to Claude's global instructions and settings for this; turn it off under Settings → Terminal and they are removed</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Thumbnails for images in terminal output</b> — an image file path printed in the output (png, jpg, webp) gets a small thumbnail at its end. Hover to preview, click to open it large (local terminals)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Reopen closed Spaces</b> — closed Spaces are kept, and reopening one brings back its layout, projects and to-dos and resumes its agent chats (<a href="spaces.html#reopen">Spaces</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Settings now fill the window</b> — menu on the left, content on the right (<a href="appearance.html#settings">Settings screen</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Seen "done" turns into "idle"</b> — once you open an agent tab that has finished, its tab icon and the panel show it as idle</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Getting ready for phones</b> — Settings → Remote access now has a "Phone" section. The iPhone and Android apps that connect to it are <b>coming soon</b> (<a href="download.html#mobile">Mobile apps</a>)</span></li>
+        <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>The "Agent chat request" dialog waits up to 10 minutes</b> — the first message is delivered even if you allow it late. Before, it was discarded after 40 seconds (<a href="orchestration.html#chat">Agent chat</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Restoring after a restart</b> — fixed agent status showing only as a gray dot, chats reopening in the wrong folder, and another tab's chat being restored on Windows</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Agent chat</b> — fixed messages typed into a Codex tab but never sent, and background Claude sessions inheriting another tab's connection details</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>Remote Orch term</b> — fixed remote tabs stuck as struck-through after the host PC restarts, tabs freezing or ending up the wrong size, interrupted file transfers resuming from the wrong position, and receiving files across volumes failing on Windows (<a href="remote.html">Remote Orch term</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt">Fixed the in-app browser staying hidden after opening the "Notifications" view, the to-do board jumping to the top when you click a card, Korean text after a URL being included in the link, and the "working" spinner stuttering</span></li>
+      </ul>
+      <p class="cl-note">Claude task progress appears for Claude sessions started after the update. Updating from 0.18.0 <b>does not close running terminals</b>.</p>
+    </div>
+
+    <h2 class="sec" id="v0180"><span class="hash"></span> 0.18.0 — Agent status at a glance · Agents on paired PCs · ⌘+click file paths · macOS notarization</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.18.0</span><span class="d">2026-12-09</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>What each agent is doing</b> — from the status signal (OSC 7501) that claude, codex, grok and Antigravity send, Orch term shows working, needs attention, error and done on tab icons, Space chips and the agent panel on the right (bell button). Agents that need you are pinned to the top, and background tasks are counted separately. The claude notification plugin is no longer needed (<a href="notifications.html">Done badges · Notifications</a>)</span></li>
         <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Agents on paired PCs</b> — while a paired PC is connected, the panel groups "This PC" and each remote PC (in that PC's color), and clicking a remote row jumps to that tab. Remote Space tab bars and chips get the same icons (<a href="remote.html">Remote Orch term</a>)</span></li>

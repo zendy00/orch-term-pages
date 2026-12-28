@@ -56,7 +56,7 @@
     <h1 class="page-title">Remote Orch term</h1>
     <p class="lede">Pair the Orch term on your home PC with the one on your work PC <b>over Tailscale</b>, so the claude or codex on one PC can exchange <b>messages and files (screenshots, logs, large files)</b> with the agents on the other. Windows and macOS can be mixed freely.</p>
 
-    <div class="warn"><b>Messages and files are the basics; devices with "Allow terminal" on also get a remote space.</b> Besides agent messages and files, turning on "Allow terminal" per device on the receiving PC lets the home PC view that PC's terminal tabs and its <b>files, Git, search, to-dos and notes</b> (<a href="#workspace">section below</a>). You can also send photos and files from your phone (the Orch term mobile app) to the PC (<a href="#phone-files">section below</a>). The feature is off on Linux (the settings section is hidden).</div>
+    <div class="warn"><b>Messages and files are the basics; devices with "Allow terminal" on also get a remote space.</b> Besides agent messages and files, turning on "Allow terminal" per device on the receiving PC lets the home PC view that PC's terminal tabs and its <b>files, Git, search, to-dos and notes</b> (<a href="#workspace">section below</a>). With the upcoming mobile app you'll also be able to send photos and files to the PC (<a href="#phone-files">section below</a>). The feature is off on Linux (the settings section is hidden).</div>
 
     <h2 class="sec" id="what"><span class="hash"></span> What it does</h2>
     <ul>
@@ -168,7 +168,8 @@
       <li><b>Sensitive files are blocked by default:</b> <code>~/.ssh</code>, cloud and tool credentials (<code>~/.aws</code>, <code>~/.kube</code>, …), agent settings and tokens (<code>~/.claude</code>, <code>~/.codex</code>, …), browser profiles, the Orch term data folder, and secret files like <code>.env</code>, <code>*.pem</code>, <code>id_*</code>. Symlinks are <b>followed to the real path</b> before checking, so you can't smuggle a file through a link.</li>
     </ul>
 
-    <h2 class="sec" id="phone-files" data-toc="Sending files from your phone to the PC"><span class="hash"></span> Sending files from your phone to the PC <a class="badge phase" href="auto-update.html#beta">0.19 beta</a></h2>
+    <h2 class="sec" id="phone-files" data-toc="Sending files from your phone to the PC"><span class="hash"></span> Sending files from your phone to the PC <a class="badge phase" href="download.html#mobile">Coming soon</a></h2>
+    <p>The Orch term mobile app for iPhone and Android is <b>coming soon</b>. Once it's out, sending files works like this.</p>
     <p>In the Orch term mobile app, tap the <b>⇪ (send files)</b> button at the top right of the PC screen and pick <b>photos and videos</b> or <b>files</b> (up to 20 at a time, 200 MB each) to send them to the paired PC. The PC saves them without a prompt in <b>"Orch term Phone/&lt;date&gt;" inside the Downloads folder</b> ("오크텀 휴대폰" on a Korean-language UI) and notifies you with the bell and a toast ("Open folder"). Files travel on a separate connection, so the terminal does not slow down while sending, and a dropped connection resumes from where it stopped. Fully quitting the app discards what is still queued. The audit log keeps only the name, size, and hash, never the content, and received files carry the macOS and Windows "downloaded file" mark.</p>
 
     <h2 class="sec" id="workspace"><span class="hash"></span> Viewing the host PC's files, Git, search, to-dos and notes from a remote space</h2>

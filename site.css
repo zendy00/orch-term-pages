@@ -373,6 +373,8 @@ a.lp-cell:hover { border-color: oklch(1 0 0 / .14); transform: translateY(-2px);
 .lp-os p { margin: 8px 0 0; color: var(--text-dim); font-size: 15px; line-height: 1.6; }
 .lp-os code { display: block; width: fit-content; margin-top: 18px; color: var(--text-dim); background: none; padding: 0; font-size: 13px; }
 .lp-os .lp-btn { margin-top: 22px; }
+.lp-soon { grid-column: 1 / -1; }
+.lp-soon .badge { margin-left: 6px; vertical-align: middle; }
 .lp-more { margin-top: 18px; font-size: 14px; color: var(--text-faint); }
 
 .lp-foot { margin-top: 120px; border-top: 1px solid var(--line-faint); padding: 40px 0 56px; color: var(--text-faint); font-size: 14px; }

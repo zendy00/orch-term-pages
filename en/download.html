@@ -114,6 +114,10 @@
     <p>If you downloaded an older <code>.dmg</code> (0.17.2 or earlier), you may see <b>"Not Opened"</b>. Close it with <b>Done</b> and click <b>Open Anyway</b> near the bottom of <b>System Settings → Privacy &amp; Security</b>, or strip the quarantine attribute.</p>
     <div class="cmdrow"><pre class="cmd"><span class="p">$</span> xattr -dr com.apple.quarantine /Applications/orchterm.app</pre><button class="copy-btn" type="button" aria-label="Copy command" title="Copy"><span class="ci-copy" data-icon="copy"></span><span class="ci-ok" data-icon="check"></span></button></div>
 
+    <!-- Mobile -->
+    <h2 class="sec" id="mobile" data-toc="iPhone · Android"><span class="hash"></span> iPhone · Android <span class="badge phase">Coming soon</span></h2>
+    <p>We're preparing the <b>Orch term mobile app</b>: view and type into your PC's terminals from your phone, and get notified when an agent finishes or asks something. It isn't available to download yet; we'll announce it on this page when it is. The desktop app already includes the connection side (Settings → Remote access → "Phone").</p>
+
     <!-- Signing notes -->
     <h2 class="sec" id="unsigned"><span class="hash"></span> Signing · notarization</h2>
     <p>Since 0.18.0 the <b>macOS</b> build is signed with a Developer ID and notarized by Apple. When you update from an earlier (self-signed) version, the signer changes, so macOS may ask once more for permissions such as Local Network or the Documents folder. Allow them and you won't be asked again.</p>

@@ -81,7 +81,7 @@
 
 <script type="module">
 import {
-  sortByPublished, pickLatest, pickLatestBeta, splitDownloads, releaseDownloads, totalDownloads,
+  fetchAllReleases, sortByPublished, pickLatest, pickLatestBeta, splitDownloads, releaseDownloads, totalDownloads,
   sortedAssets, isCounted, appReleases, fmtInt, fmtBytes, fmtDate,
 } from './stats.js';
 
@@ -93,16 +93,19 @@ const elUpdated = document.getElementById('updated');
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+async function fetchPage(page) {
+  const res = await fetch(`${API}&page=${page}`, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!res.ok) {
+    if (res.status === 403) throw new Error('GitHub API 레이트리밋(미인증 시간당 60회) 초과 — 잠시 후 다시 시도하세요.');
+    throw new Error(`GitHub API 오류: ${res.status}`);
+  }
+  return res.json();
+}
+
 async function load() {
   elReleases.innerHTML = '<div class="state">불러오는 중…</div>';
   try {
-    const res = await fetch(API, { headers: { Accept: 'application/vnd.github+json' } });
-    if (!res.ok) {
-      if (res.status === 403) throw new Error('GitHub API 레이트리밋(미인증 시간당 60회) 초과 — 잠시 후 다시 시도하세요.');
-      throw new Error(`GitHub API 오류: ${res.status}`);
-    }
-    const all = await res.json();
-    render(appReleases(all));
+    render(appReleases(await fetchAllReleases(fetchPage)));
     elUpdated.textContent = `업데이트 ${new Date().toLocaleTimeString('ko-KR')}`;
   } catch (e) {
     elSummary.innerHTML = '';

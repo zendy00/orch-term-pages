@@ -3,6 +3,17 @@
 // 기준이어야 한다. 우리 릴리즈는 태그가 전부 같은 커밋을 가리켜 created_at이 동일하므로,
 // created_at으로 정렬하는 도구는 최신을 잘못 고른다 — 그 함정을 여기서 바로잡는다.
 
+/** 릴리즈 전부 모으기 — GitHub API는 한 번에 100개까지만 준다. 한 페이지만 읽으면 새 버전이 나올 때마다
+ *  가장 오래된 버전이 합계에서 빠져 총 다운로드가 줄어든다. `fetchPage(1부터)`는 실패하면 던져야 한다. */
+export async function fetchAllReleases(fetchPage) {
+  const all = [];
+  for (let page = 1; ; page += 1) {
+    const batch = await fetchPage(page);
+    all.push(...batch);
+    if (batch.length < 100) return all;
+  }
+}
+
 /** 게시 시각(published_at) 내림차순 정렬(원본 불변). */
 export function sortByPublished(releases) {
   return releases.slice().sort((a, b) => new Date(b.published_at) - new Date(a.published_at));

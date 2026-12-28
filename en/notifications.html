@@ -126,7 +126,7 @@
     <h2 class="sec" id="agents"><span class="hash"></span> Agent panel — live status across all spaces</h2>
     <p>Click the <span class="i" data-icon="bell"></span> <b>bell</b> at the top to open the <b>agent panel</b> on the right (the same spot as the SSH panel — only one of the two is open at a time). Clicking outside doesn't close it, so you can keep it open while you work, and it stays open across restarts.</p>
     <ul>
-      <li><b>By space</b> (default) — every space with a running agent, in the same order as the top space bar (the current space is just labeled). Each row shows status, agent, tab, elapsed time and message (with a progress bar when reported). <a class="badge phase" href="auto-update.html#beta">Coming in 0.19.9</a> When Claude works through several steps, the number done (9/13) appears next to the bar — turn it off with Settings → Terminal → “Show Claude task progress”.</li>
+      <li><b>By space</b> (default) — every space with a running agent, in the same order as the top space bar (the current space is just labeled). Each row shows status, agent, tab, elapsed time and message (with a progress bar when reported). When Claude works through several steps, the number done (9/13) appears next to the bar — turn it off with Settings → Terminal → “Show Claude task progress”.</li>
       <li><b>By status</b> — working → done → waiting for input → running.</li>
       <li><b>Notifications</b> — cards for done, approval and input-waiting (clicking a card jumps to the tab and removes the card). The bell's red badge counts the cards; up to 100 are kept in memory only and cleared when the app restarts.</li>
       <li><b>Needs attention</b> (approval, question, sign-in, error) stays pinned at the top in every view.</li>
@@ -138,13 +138,13 @@
     <p class="dim">Agents report only when their status changes, so right after the window reloads an agent may show as a gray "running" dot until its next change.</p>
 
     <!-- Agent board -->
-    <h2 class="sec" id="board" data-toc="Agent board"><span class="hash"></span> Agent board — goals and tasks on one screen <a class="badge phase" href="auto-update.html#beta">Coming in the next version</a></h2>
+    <h2 class="sec" id="board" data-toc="Agent board"><span class="hash"></span> Agent board — goals and tasks on one screen</h2>
     <p>Click the <b>Agent board</b> button next to the bell at the top to lay out every agent as a card. Without opening tabs one by one, you see each agent's <b>goal, current work, and what is done and left</b>. Click a card to go to its tab; press <kbd>Esc</kbd> to close the board.</p>
     <ul>
       <li><b>Order</b> — needs attention (errors, approvals) → working → done → idle.</li>
       <li><b>Tasks</b> — Claude's task list is shown as is. For Codex, or Claude without a list, steps found in the conversation are shown with a “From summary” label.</li>
       <li><b>Agents summarized</b> — Claude and Codex. Other agents show only the chat title, status and message; SSH tabs show only status and message.</li>
-      <li><b>Remote PCs and phone</b> — agents on connected remote PCs appear too. In the Orch term mobile app, <b>Board</b> in the bottom menu shows the same content.</li>
+      <li><b>Remote PCs and phone</b> — agents on connected remote PCs appear too. In the <a href="download.html#mobile">mobile app</a> (coming soon), <b>Board</b> in the bottom menu shows the same content.</li>
     </ul>
     <p>The goal and current work are AI summaries of the conversation, so they can be wrong. The first time you open the board it asks <b>what should write the summaries</b>, and nothing is sent until you choose. Change it any time in Settings → Terminal → “Board summaries”.</p>
     <ul>
