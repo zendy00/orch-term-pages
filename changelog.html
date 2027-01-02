@@ -76,10 +76,21 @@
     <p class="lede">버전별 새 기능·수정 내역입니다. <a href="auto-update.html">자동 업데이트</a>(v0.1.23부터)가 켜져 있어, 새 버전이 올라오면 타이틀바 배너로 알려주고 한 번에 받습니다. 각 릴리즈 노트는 <b>Conventional Commits</b>에서 자동 생성됩니다.</p>
     <p class="cl-note">표기 — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> 새 기능 · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> 버그 수정 · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> 성능. 날짜는 태그 생성일 기준입니다.</p>
 
-    <h2 class="sec" id="v01913"><span class="hash"></span> 0.19.13 — 에이전트 현황판 · 작업 진행률 · 터미널 이미지 썸네일 · 닫은 스페이스 다시 열기</h2>
+    <h2 class="sec" id="v01915"><span class="hash"></span> 0.19.15 — 에이전트 채팅이 Codex 탭에 전달되지 않던 문제 고침</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.19.13</span><span class="d">2026-12-27</span><span class="latest">최신</span></div>
+      <div class="cl-ver"><span class="v">v0.19.15</span><span class="d">2026-12-31</span><span class="latest">최신</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>(macOS·Linux) Codex 탭으로 에이전트 채팅 전달</b> — Codex를 기본 설정으로 쓰면 메시지가 탭에 뜨지 않고 30분 뒤 버려지던 문제를 고쳤습니다. 다른 PC에서 보낸 메시지도 마찬가지였습니다. 받는 PC의 오크텀을 업데이트해야 적용됩니다(<a href="orchestration.html#chat">에이전트 채팅</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>(macOS·Linux) Codex 승인 화면</b> — 승인을 묻는 화면에 드물게 채팅 메시지가 잘못 입력될 수 있던 문제를 고쳤습니다. 승인 화면이 닫힌 뒤에 전달합니다</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>(macOS·Linux) 입력만 되고 전송되지 않던 메시지</b> — 글이 입력칸에 다 나타날 때까지 기다렸다가 Enter를 누릅니다</span></li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="v01913"><span class="hash"></span> 0.19.13 — 에이전트 현황판 · 작업 진행률 · 터미널 이미지 썸네일 · 닫은 스페이스 다시 열기</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.19.13</span><span class="d">2026-12-27</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>에이전트 현황판</b> — 타이틀바의 현황판 버튼을 누르면 모든 에이전트의 목표, 지금 하는 일, 끝낸 일과 남은 일을 한 화면에서 봅니다. 요약은 Claude(구독)·외부 모델·끄기 중에 고르고, 고르기 전에는 대화를 어디에도 보내지 않습니다(<a href="notifications.html#board">에이전트 현황판</a>)</span></li>
         <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Claude 작업 진행률</b> — 여러 단계로 된 작업을 하면 오른쪽 에이전트 패널에 진행률 막대와 끝낸 개수(9/13)가 보입니다. 이를 위해 Claude 전역 지침과 설정에 오크텀 항목을 넣으며, 설정 → 터미널 「Claude 작업 진행률 표시」에서 끄면 빠집니다</span></li>

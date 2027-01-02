@@ -76,10 +76,21 @@
     <p class="lede">New features and fixes per version. With <a href="auto-update.html">auto-update</a> (since v0.1.23) on, a new release is announced via a titlebar banner and installed in one step. Each release note is generated automatically from <b>Conventional Commits</b>.</p>
     <p class="cl-note">Legend — <span class="cl-tag feat" style="display:inline-block;vertical-align:middle">feat</span> new feature · <span class="cl-tag fix" style="display:inline-block;vertical-align:middle">fix</span> bug fix · <span class="cl-tag perf" style="display:inline-block;vertical-align:middle">perf</span> performance. Dates are based on the tag creation date.</p>
 
-    <h2 class="sec" id="v01913"><span class="hash"></span> 0.19.13 — Agent board · Task progress · Image thumbnails in the terminal · Reopen closed Spaces</h2>
+    <h2 class="sec" id="v01915"><span class="hash"></span> 0.19.15 — Agent chat now reaches Codex tabs</h2>
 
     <div class="cl-rel is-latest">
-      <div class="cl-ver"><span class="v">v0.19.13</span><span class="d">2026-12-27</span><span class="latest">Latest</span></div>
+      <div class="cl-ver"><span class="v">v0.19.15</span><span class="d">2026-12-31</span><span class="latest">Latest</span></div>
+      <ul class="cl-list">
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>(macOS, Linux) Agent chat to Codex tabs</b> — with Codex's default settings, messages never appeared in the tab and were discarded after 30 minutes, including messages sent from another PC. This is fixed. Update Orch term on the receiving PC for it to take effect (<a href="orchestration.html#chat">Agent chat</a>)</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>(macOS, Linux) Codex approval prompts</b> — fixed a rare case where a chat message could be typed into an approval prompt. It is now delivered after the prompt closes</span></li>
+        <li><span class="cl-tag fix">fix</span><span class="cl-txt"><b>(macOS, Linux) Messages typed but never sent</b> — Orch term now waits until the whole message shows in the input box before pressing Enter</span></li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="v01913"><span class="hash"></span> 0.19.13 — Agent board · Task progress · Image thumbnails in the terminal · Reopen closed Spaces</h2>
+
+    <div class="cl-rel">
+      <div class="cl-ver"><span class="v">v0.19.13</span><span class="d">2026-12-27</span></div>
       <ul class="cl-list">
         <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Agent board</b> — the agent board button in the title bar shows every agent's goal, what it's doing now, and which tasks are done or left, all on one screen. Choose Claude (your subscription), an external model, or Off for the summaries; no conversation is sent anywhere until you choose (<a href="notifications.html#board">Agent board</a>)</span></li>
         <li><span class="cl-tag feat">feat</span><span class="cl-txt"><b>Claude task progress</b> — when Claude works through several steps, the agent panel on the right shows a progress bar with the number done (9/13). Orch term adds its own entries to Claude's global instructions and settings for this; turn it off under Settings → Terminal and they are removed</span></li>
